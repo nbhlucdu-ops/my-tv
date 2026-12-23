@@ -30,12 +30,11 @@ jobs:
           from pathlib import Path
           from urllib.parse import quote, urlencode, urljoin, urlsplit
 
-          BASE = 'https://raw.githubusercontent.com/{}/{}/'.format(os.environ['GITHUB_REPOSITORY'], quote(os.environ['GITHUB_REF_NAME']))
+          BASE = 'https://cdn.jsdelivr.net/gh/{}@{}/'.format(os.environ['GITHUB_REPOSITORY'], quote(os.environ['GITHUB_REF_NAME']))
           PRESETS = '''豪华点播 https://hhzyapi.com/api.php/provide/vod/from/hhm3u8/
           360点播 https://360zy.com/api.php/provide/vod/
-          暴风点播 https://bfzyapi.com/api.php/provide/vod/
-          非凡点播 https://cj.ffzyapi.com/api.php/provide/vod/from/ffm3u8/
-          索尼点播 https://suoniapi.com/api.php/provide/vod/from/snm3u8/'''
+          饭太硬 https://cdn.jsdelivr.net/gh/xycvip/tvbox-ysc-config@main/output/fantaiying.json
+          肥猫 https://cdn.jsdelivr.net/gh/xycvip/tvbox-ysc-config@main/output/feimao.json'''
           HIDDEN = []
           FILTER_ADS = True
           LIMIT = 2097152
@@ -227,9 +226,9 @@ jobs:
               source = Path('sources.txt')
               text = source.read_text(encoding='utf-8-sig') if source.exists() else ''
               existing = parse(text)
-              if '# V4 新增候选。' not in text and load('report.json',{}).get('version') != 4:
+              if '# V5 新增镜像与聚合源。' not in text and load('report.json',{}).get('version') != 5:
                   additions = [name+' '+url for url,name in parse(PRESETS).items() if url not in existing]
-                  text = text.rstrip()+'\n# V4 新增候选。删行可移除，后续更新不再加回。仅保留有权使用的公开地址。\n'+'\n'.join(additions)+'\n'
+                  text = text.rstrip()+'\n# V5 新增镜像与聚合源。删行可移除，后续更新不再加回。仅保留有权使用的公开地址。\n'+'\n'.join(additions)+'\n'
               sources = parse(text)
               if not sources:
                   raise ValueError('清单为空，不覆盖旧订阅')
@@ -326,7 +325,7 @@ jobs:
               lives = [{'name':'电视直播','type':0,'url':BASE+'live.txt'}] if txt else []
               if sites or lives:lines.insert(0,{'name':'家庭影院','url':BASE+'tv.json'})
               if lines:groups.insert(0,{'sourceName':'我的线路','sourceUrl':BASE+'urls.json'})
-              summary = {'liveVerified':sum(i['entry'] and i['type']=='hls' for i in report),'version':4,'vod':len(sites),'search':sum(i.get('search') is True and i['published'] for i in report),
+              summary = {'liveVerified':sum(i['entry'] and i['type']=='hls' for i in report),'version':5,'vod':len(sites),'search':sum(i.get('search') is True and i['published'] for i in report),
                          'live':sum(len(v) for k,v in channels.items() if k!='画质测试'),
                          'groups':{k:len(v) for k,v in channels.items()},'items':report}
               source.write_text(text,encoding='utf-8')
@@ -339,7 +338,7 @@ jobs:
               Path('live.txt').write_text('\n'.join(txt)+'\n',encoding='utf-8')
               Path('live.m3u').write_text('\n'.join(m3u)+'\n',encoding='utf-8')
               with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as f:
-                  print(f"### 家庭影院 V4 · 点播 {len(sites)} / 搜索命中 {summary['search']} / 直播线路 {summary['live']}\n",file=f)
+                  print(f"### 家庭影院 V5 · 点播 {len(sites)} / 搜索命中 {summary['search']} / 直播线路 {summary['live']}\n",file=f)
                   print('搜索按样片核对。✓ 通过，× 此次未通过，— 未测试。电视端仍受网络和地域影响。\n',file=f)
                   print('|线路|入口|分类|片名|选集链接|播放清单|发布|\n|---|---|---|---|---|---|---|',file=f)
                   for i in report:
