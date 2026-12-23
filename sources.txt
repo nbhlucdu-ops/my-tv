@@ -10,3 +10,4 @@ CGTN新闻 https://news.cgtn.com/resource/live/english/cgtn-news.m3u8
 CGTN纪录 https://news.cgtn.com/resource/live/document/cgtn-doc.m3u8
 大兔子4K https://distribution.bbb3d.renderfarming.net/video/mp4/bbb_sunflower_2160p_30fps_normal.mp4
 综合点播 https://api.wujinapi.me/api.php/provide/vod/
+光速点播 https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8/
