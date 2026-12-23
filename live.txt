@@ -1,2 +1,8 @@
-我的播放列表,#genre#
+电视直播,#genre#
+央视一套,https://liveplay-srs.voc.com.cn/hls/tv/134_180adf.m3u8
+东方卫视国际,https://restream.pdtvhd.com/memfs/0b1b95c9-3543-4af9-9fdb-cf45f1602f17.m3u8
+CGTN新闻,https://news.cgtn.com/resource/live/english/cgtn-news.m3u8
+CGTN纪录,https://news.cgtn.com/resource/live/document/cgtn-doc.m3u8
+画质测试,#genre#
 Apple测试片,https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/bipbop_16x9_variant.m3u8
+大兔子4K,https://distribution.bbb3d.renderfarming.net/video/mp4/bbb_sunflower_2160p_30fps_normal.mp4

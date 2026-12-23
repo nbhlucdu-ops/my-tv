@@ -3,5 +3,35 @@
     "kind": "hls",
     "failures": 0,
     "active": true
+  },
+  "https://liveplay-srs.voc.com.cn/hls/tv/134_180adf.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://restream.pdtvhd.com/memfs/0b1b95c9-3543-4af9-9fdb-cf45f1602f17.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://news.cgtn.com/resource/live/english/cgtn-news.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://news.cgtn.com/resource/live/document/cgtn-doc.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://distribution.bbb3d.renderfarming.net/video/mp4/bbb_sunflower_2160p_30fps_normal.mp4": {
+    "kind": "mp4",
+    "failures": 0,
+    "active": true
+  },
+  "https://api.wujinapi.me/api.php/provide/vod/": {
+    "kind": "vod",
+    "failures": 0,
+    "active": true
   }
 }

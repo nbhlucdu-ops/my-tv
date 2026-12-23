@@ -1,8 +1,8 @@
 {
   "urls": [
     {
-      "name": "我的播放列表",
-      "url": "https://raw.githubusercontent.com/nbhlucdu-ops/my-tv/main/live.json"
+      "name": "家庭影院",
+      "url": "https://raw.githubusercontent.com/nbhlucdu-ops/my-tv/main/tv.json"
     }
   ]
 }

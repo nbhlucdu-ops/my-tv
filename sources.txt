@@ -1,3 +1,12 @@
 # 每行：名称 空格 HTTPS地址（名称不含空格）。仅限可信、可公开分享的来源。
 # 支持 TVBox 单线 JSON、影视仓多线 JSON 或 HLS 视频流。删除示例后换成自己的地址。
 Apple测试片 https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/bipbop_16x9_variant.m3u8
+# 电视版 v2。也支持 JSON 点播 API 与 MP4 直链。删除不需要的线路即可。
+# 直播参考 https://github.com/iptv-org/iptv 和 CGTN。
+# Big Buck Bunny (c) 2008 Blender Foundation, CC BY 3.0 https://bigbuckbunny.org/
+央视一套 https://liveplay-srs.voc.com.cn/hls/tv/134_180adf.m3u8
+东方卫视国际 https://restream.pdtvhd.com/memfs/0b1b95c9-3543-4af9-9fdb-cf45f1602f17.m3u8
+CGTN新闻 https://news.cgtn.com/resource/live/english/cgtn-news.m3u8
+CGTN纪录 https://news.cgtn.com/resource/live/document/cgtn-doc.m3u8
+大兔子4K https://distribution.bbb3d.renderfarming.net/video/mp4/bbb_sunflower_2160p_30fps_normal.mp4
+综合点播 https://api.wujinapi.me/api.php/provide/vod/
