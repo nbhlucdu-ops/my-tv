@@ -54,3 +54,9 @@ CGTN阿语 https://news.cgtn.com/resource/live/arabic/cgtn-a.m3u8
 萧山新闻综合 https://l.cztvcloud.com/channels/lantian/SXxiaoshan1/720p.m3u8
 蕭山生活頻道 https://l.cztvcloud.com/channels/lantian/SXxiaoshan2/720p.m3u8
 延边汉语综合 https://srs.iybtv.cn/video/YBTV11/index.m3u8
+# V4 新增候选。删行可移除，后续更新不再加回。仅保留有权使用的公开地址。
+豪华点播 https://hhzyapi.com/api.php/provide/vod/from/hhm3u8/
+360点播 https://360zy.com/api.php/provide/vod/
+暴风点播 https://bfzyapi.com/api.php/provide/vod/
+非凡点播 https://cj.ffzyapi.com/api.php/provide/vod/from/ffm3u8/
+索尼点播 https://suoniapi.com/api.php/provide/vod/from/snm3u8/

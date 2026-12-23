@@ -1,15 +1,15 @@
 {
-  "liveVerified": 33,
-  "version": 3,
-  "vod": 4,
-  "search": 4,
-  "live": 35,
+  "liveVerified": 34,
+  "version": 4,
+  "vod": 5,
+  "search": 5,
+  "live": 36,
   "groups": {
     "画质测试": 2,
     "央视与国际": 3,
     "卫视": 7,
     "影视与文教": 6,
-    "地方综合": 14,
+    "地方综合": 15,
     "财经与生活": 5
   },
   "items": [
@@ -64,7 +64,9 @@
       "search": true,
       "episodes": true,
       "manifest": null,
-      "enabled": true
+      "enabled": true,
+      "adSignal": "unknown",
+      "hidden": false
     },
     {
       "name": "光速点播",
@@ -75,7 +77,9 @@
       "search": true,
       "episodes": true,
       "manifest": false,
-      "enabled": true
+      "enabled": true,
+      "adSignal": "unknown",
+      "hidden": false
     },
     {
       "name": "量子点播",
@@ -86,7 +90,9 @@
       "search": true,
       "episodes": true,
       "manifest": null,
-      "enabled": true
+      "enabled": true,
+      "adSignal": "unknown",
+      "hidden": false
     },
     {
       "name": "红牛点播",
@@ -97,7 +103,9 @@
       "search": true,
       "episodes": true,
       "manifest": true,
-      "enabled": true
+      "enabled": true,
+      "adSignal": "none",
+      "hidden": false
     },
     {
       "name": "东方卫视",
@@ -346,9 +354,10 @@
     },
     {
       "name": "萧山新闻综合",
-      "type": null,
-      "published": false,
-      "entry": false
+      "type": "hls",
+      "published": true,
+      "entry": true,
+      "group": "地方综合"
     },
     {
       "name": "蕭山生活頻道",
@@ -363,6 +372,71 @@
       "published": true,
       "entry": true,
       "group": "地方综合"
+    },
+    {
+      "name": "豪华点播",
+      "type": "vod",
+      "published": false,
+      "entry": true,
+      "category": true,
+      "search": true,
+      "episodes": true,
+      "manifest": false,
+      "enabled": false,
+      "adSignal": "unknown",
+      "hidden": false
+    },
+    {
+      "name": "360点播",
+      "type": "vod",
+      "published": true,
+      "entry": true,
+      "category": true,
+      "search": true,
+      "episodes": true,
+      "manifest": true,
+      "enabled": true,
+      "adSignal": "none",
+      "hidden": false
+    },
+    {
+      "name": "暴风点播",
+      "type": "vod",
+      "published": false,
+      "entry": false,
+      "category": null,
+      "search": null,
+      "episodes": null,
+      "manifest": null,
+      "enabled": false,
+      "adSignal": "unknown",
+      "hidden": false
+    },
+    {
+      "name": "非凡点播",
+      "type": "vod",
+      "published": false,
+      "entry": false,
+      "category": null,
+      "search": null,
+      "episodes": null,
+      "manifest": null,
+      "enabled": false,
+      "adSignal": "unknown",
+      "hidden": false
+    },
+    {
+      "name": "索尼点播",
+      "type": "vod",
+      "published": false,
+      "entry": true,
+      "category": true,
+      "search": false,
+      "episodes": true,
+      "manifest": null,
+      "enabled": false,
+      "adSignal": "unknown",
+      "hidden": false
     }
   ]
 }

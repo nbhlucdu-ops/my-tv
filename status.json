@@ -16,12 +16,12 @@
   },
   "https://news.cgtn.com/resource/live/english/cgtn-news.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 2,
     "active": true
   },
   "https://news.cgtn.com/resource/live/document/cgtn-doc.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 2,
     "active": true
   },
   "https://distribution.bbb3d.renderfarming.net/video/mp4/bbb_sunflower_2160p_30fps_normal.mp4": {
@@ -32,6 +32,7 @@
   "https://api.wujinapi.me/api.php/provide/vod/": {
     "kind": "vod",
     "failures": 0,
+    "adSignal": "unknown",
     "key": "vod1",
     "searchMiss": 0,
     "categories": [
@@ -69,6 +70,7 @@
   "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8/": {
     "kind": "vod",
     "failures": 0,
+    "adSignal": "unknown",
     "key": "vod2",
     "searchMiss": 0,
     "categories": [
@@ -103,6 +105,7 @@
   "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/": {
     "kind": "vod",
     "failures": 0,
+    "adSignal": "unknown",
     "key": "vod3",
     "searchMiss": 0,
     "categories": [
@@ -137,6 +140,7 @@
   "https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8/": {
     "kind": "vod",
     "failures": 0,
+    "adSignal": "none",
     "key": "vod4",
     "searchMiss": 0,
     "categories": [
@@ -195,22 +199,22 @@
   },
   "https://news.cgtn.com/resource/live/french/cgtn-f.m3u8": {
     "kind": null,
-    "failures": 1,
+    "failures": 2,
     "active": false
   },
   "https://news.cgtn.com/resource/live/russian/cgtn-r.m3u8": {
     "kind": null,
-    "failures": 1,
+    "failures": 2,
     "active": false
   },
   "https://news.cgtn.com/resource/live/espanol/cgtn-e.m3u8": {
     "kind": null,
-    "failures": 1,
+    "failures": 2,
     "active": false
   },
   "https://news.cgtn.com/resource/live/arabic/cgtn-a.m3u8": {
     "kind": null,
-    "failures": 1,
+    "failures": 2,
     "active": false
   },
   "https://restream.pdtvhd.com/memfs/c1cd2ed0-3b2b-4c25-af98-a7fb0b1eb130.m3u8": {
@@ -220,7 +224,7 @@
   },
   "https://hplayer1.juyun.tv/camera/154379194.m3u8": {
     "kind": null,
-    "failures": 1,
+    "failures": 2,
     "active": false
   },
   "https://stream.sun0769.com/dgrtv1/mp4tv1_800/index.m3u8": {
@@ -260,12 +264,12 @@
   },
   "https://liveplay.ycrmt.cn/sxgd/zhpd.m3u8": {
     "kind": null,
-    "failures": 1,
+    "failures": 2,
     "active": false
   },
   "https://liveplay.ycrmt.cn/sxgd/lysh.m3u8": {
     "kind": null,
-    "failures": 1,
+    "failures": 2,
     "active": false
   },
   "https://ali-m-l.cztv.com/channels/lantian/channel10/1080p.m3u8": {
@@ -349,9 +353,9 @@
     "active": true
   },
   "https://l.cztvcloud.com/channels/lantian/SXxiaoshan1/720p.m3u8": {
-    "kind": null,
-    "failures": 1,
-    "active": false
+    "kind": "hls",
+    "failures": 0,
+    "active": true
   },
   "https://l.cztvcloud.com/channels/lantian/SXxiaoshan2/720p.m3u8": {
     "kind": "hls",
@@ -362,5 +366,127 @@
     "kind": "hls",
     "failures": 0,
     "active": true
+  },
+  "https://hhzyapi.com/api.php/provide/vod/from/hhm3u8/": {
+    "kind": "vod",
+    "failures": 0,
+    "adSignal": "unknown",
+    "key": "vod5",
+    "searchMiss": 0,
+    "categories": [
+      "内地剧",
+      "香港剧",
+      "台湾剧",
+      "韩剧",
+      "日剧",
+      "欧美剧",
+      "动作片",
+      "喜剧片",
+      "科幻片",
+      "剧情片",
+      "爱情片",
+      "动画片",
+      "记录片",
+      "战争片",
+      "中国动漫",
+      "日本动漫",
+      "欧美动漫",
+      "大陆综艺",
+      "港台综艺",
+      "日韩综艺",
+      "欧美综艺",
+      "短剧",
+      "体育赛事"
+    ],
+    "detailMiss": 0,
+    "active": false
+  },
+  "https://360zy.com/api.php/provide/vod/": {
+    "kind": "vod",
+    "failures": 0,
+    "adSignal": "none",
+    "key": "vod6",
+    "searchMiss": 0,
+    "categories": [
+      "国产剧",
+      "香港剧",
+      "台湾剧",
+      "韩国剧",
+      "日本剧",
+      "欧美剧",
+      "海外剧",
+      "动作片",
+      "喜剧片",
+      "科幻片",
+      "剧情片",
+      "爱情片",
+      "动画片",
+      "纪录片",
+      "战争片",
+      "国产动漫",
+      "日韩动漫",
+      "欧美动漫",
+      "大陆综艺",
+      "港台综艺",
+      "日韩综艺",
+      "欧美综艺"
+    ],
+    "detailMiss": 0,
+    "active": true
+  },
+  "https://bfzyapi.com/api.php/provide/vod/": {
+    "kind": "vod",
+    "failures": 1,
+    "adSignal": "unknown",
+    "key": "vod7",
+    "searchMiss": 1,
+    "categories": [],
+    "detailMiss": 1,
+    "active": false
+  },
+  "https://cj.ffzyapi.com/api.php/provide/vod/from/ffm3u8/": {
+    "kind": "vod",
+    "failures": 1,
+    "adSignal": "unknown",
+    "key": "vod8",
+    "searchMiss": 1,
+    "categories": [],
+    "detailMiss": 1,
+    "active": false
+  },
+  "https://suoniapi.com/api.php/provide/vod/from/snm3u8/": {
+    "kind": "vod",
+    "failures": 0,
+    "adSignal": "unknown",
+    "key": "vod9",
+    "searchMiss": 1,
+    "categories": [
+      "国产剧",
+      "韩剧",
+      "日剧",
+      "欧美剧",
+      "海外剧",
+      "泰剧",
+      "动作片",
+      "喜剧片",
+      "科幻片",
+      "剧情片",
+      "爱情片",
+      "动画片",
+      "纪录片",
+      "战争片",
+      "国产动漫",
+      "日韩动漫",
+      "欧美动漫",
+      "海外动漫",
+      "大陆综艺",
+      "港台综艺",
+      "日韩综艺",
+      "欧美综艺",
+      "演唱会",
+      "体育赛事"
+    ],
+    "detailMiss": 0,
+    "active": false
   }
 }
