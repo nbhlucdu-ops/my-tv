@@ -33,5 +33,10 @@
     "kind": "vod",
     "failures": 0,
     "active": true
+  },
+  "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8/": {
+    "kind": "vod",
+    "failures": 0,
+    "active": true
   }
 }

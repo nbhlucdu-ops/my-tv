@@ -32,6 +32,15 @@
         "演唱会",
         "体育赛事"
       ]
+    },
+    {
+      "key": "vod2",
+      "name": "光速点播",
+      "type": 1,
+      "api": "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
     }
   ],
   "lives": [
