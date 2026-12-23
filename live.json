@@ -1,0 +1,10 @@
+{
+  "sites": [],
+  "lives": [
+    {
+      "name": "我的播放列表",
+      "type": 0,
+      "url": "https://raw.githubusercontent.com/nbhlucdu-ops/my-tv/main/live.txt"
+    }
+  ]
+}
