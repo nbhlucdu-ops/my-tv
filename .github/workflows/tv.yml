@@ -31,47 +31,13 @@ jobs:
           from urllib.parse import quote, urlencode, urljoin, urlsplit
 
           BASE = 'https://raw.githubusercontent.com/{}/{}/'.format(os.environ['GITHUB_REPOSITORY'], quote(os.environ['GITHUB_REF_NAME']))
-          PRESETS = '''量子点播 https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/
-          红牛点播 https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8/
-          东方卫视 https://bp-resource-dfl.bestv.cn/148/3/video.m3u8
-          河北卫视 https://event.pull.hebtv.com/live/live101.m3u8
-          苏州4K https://tylive.kan0512.com/norecord/csztv4k_4k.m3u8
-          延边卫视 https://srs.iyb983.cn/video/CYS/index.m3u8
-          浙江卫视 https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8
-          CGTN法语 https://news.cgtn.com/resource/live/french/cgtn-f.m3u8
-          CGTN俄语 https://news.cgtn.com/resource/live/russian/cgtn-r.m3u8
-          CGTN西语 https://news.cgtn.com/resource/live/espanol/cgtn-e.m3u8
-          CGTN阿语 https://news.cgtn.com/resource/live/arabic/cgtn-a.m3u8
-          安徽卫视 https://restream.pdtvhd.com/memfs/c1cd2ed0-3b2b-4c25-af98-a7fb0b1eb130.m3u8
-          安顺新闻综合 https://hplayer1.juyun.tv/camera/154379194.m3u8
-          东莞新闻综合 https://stream.sun0769.com/dgrtv1/mp4tv1_800/index.m3u8
-          广州综合 https://tencentplaybusiness.gztv.com/live/zonghes.m3u8
-          湖南经视 https://p8.vzan.com/slowlive/415983998730568937/live.m3u8
-          江苏公共新闻 https://jiangning-tv-playing-t.cm.jstv.com/jiangning-tv/jnxwzh.m3u8
-          兰州新闻综合 https://liveplus.lzr.com.cn/xwzh/HD/live.m3u8
-          兰州文旅 https://liveplus.lzr.com.cn/wlpd/HD/live.m3u8
-          西藏藏语 https://live.vtibet.cn/live/ZYWS20261016.stream.m3u8
-          宜昌三峡综合 https://liveplay.ycrmt.cn/sxgd/zhpd.m3u8
-          宜昌文旅生活 https://liveplay.ycrmt.cn/sxgd/lysh.m3u8
-          浙江国际 https://ali-m-l.cztv.com/channels/lantian/channel10/1080p.m3u8
-          上虞3新商都 https://l.cztvcloud.com/channels/lantian/SXshangyu3/720p.m3u8
-          上虞經濟文化 https://l.cztvcloud.com/channels/lantian/SXshangyu2/720p.m3u8
-          余姚姚江文化 https://l.cztvcloud.com/channels/lantian/SXyuyao3/720p.m3u8
-          余姚新闻综合 https://l.cztvcloud.com/channels/lantian/SXyuyao1/720p.m3u8
-          兴隆综合 https://jwcdnqx.hebyun.com.cn/live/xlzh/1500k/tzwj_video.m3u8
-          嵊州综合 https://l.cztvcloud.com/channels/lantian/SXshengzhou1/720p.m3u8
-          新昌休闲影视 https://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8
-          新昌新聞綜合 https://l.cztvcloud.com/channels/lantian/SXxinchang1/720p.m3u8
-          武进新闻 https://live.wjyanghu.com/live/CH1.m3u8
-          武进生活 https://live.wjyanghu.com/live/CH2.m3u8
-          浙江教科 https://ali-m-l.cztv.com/channels/lantian/channel004/1080p.m3u8
-          浙江新闻 https://ali-m-l.cztv.com/channels/lantian/channel007/1080p.m3u8
-          浙江民生 https://ali-m-l.cztv.com/channels/lantian/channel006/1080p.m3u8
-          浙江经济 https://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8
-          浙江钱江 https://ali-m-l.cztv.com/channels/lantian/channel002/1080p.m3u8
-          萧山新闻综合 https://l.cztvcloud.com/channels/lantian/SXxiaoshan1/720p.m3u8
-          蕭山生活頻道 https://l.cztvcloud.com/channels/lantian/SXxiaoshan2/720p.m3u8
-          延边汉语综合 https://srs.iybtv.cn/video/YBTV11/index.m3u8'''
+          PRESETS = '''豪华点播 https://hhzyapi.com/api.php/provide/vod/from/hhm3u8/
+          360点播 https://360zy.com/api.php/provide/vod/
+          暴风点播 https://bfzyapi.com/api.php/provide/vod/
+          非凡点播 https://cj.ffzyapi.com/api.php/provide/vod/from/ffm3u8/
+          索尼点播 https://suoniapi.com/api.php/provide/vod/from/snm3u8/'''
+          HIDDEN = []
+          FILTER_ADS = True
           LIMIT = 2097152
 
           def load(filename, default):
@@ -122,7 +88,23 @@ jobs:
                       raise ValueError('超过 2 MiB')
                   return data.decode('utf-8-sig').strip()
 
-          def hls(text,url,depth=0):
+          def ad_signal(text, url):
+              # 广告插入提示不等于一定有广告。普通转场、换码率或多 CDN 不单独判为广告。
+              if re.search(r'^#EXT-X-(?:CUE-OUT(?::|$)|DATERANGE:.*SCTE35-OUT=)', text, re.M):
+                  return 'cue'
+              blocks = []
+              for section in text.split('#EXT-X-DISCONTINUITY'):
+                  hosts = {urlsplit(urljoin(url,line)).hostname for line in section.splitlines()
+                           if line and not line.startswith('#')}
+                  duration = sum(float(x) for x in re.findall(r'^#EXTINF:([0-9]+(?:[.][0-9]+)?)', section, re.M))
+                  if hosts and duration:
+                      blocks.append((hosts,duration))
+              for (a,_),(b,t),(c,_) in zip(blocks,blocks[1:],blocks[2:]):
+                  if 0 < t <= 90 and a == c and b.isdisjoint(a):
+                      return 'mixed'
+              return 'none'
+
+          def hls(text,url,depth=0,info=None):
               if not text.startswith('#EXTM3U'):
                   return False
               lines = [x.strip() for x in text.splitlines() if x.strip()]
@@ -132,7 +114,11 @@ jobs:
                       if line.startswith('#EXTINF:'):
                           segment = True
                       elif segment and not line.startswith('#'):
-                          return urlsplit(urljoin(url,line)).scheme in ('https','http')
+                          if urlsplit(urljoin(url,line)).scheme not in ('https','http'):
+                              return False
+                          if info is not None:
+                              info['adSignal'] = ad_signal(text,url)
+                          return True
                   return False
               if depth or '#EXT-X-STREAM-INF:' not in text:
                   return False
@@ -143,7 +129,7 @@ jobs:
                   parent,child_host = urlsplit(url).hostname,urlsplit(child).hostname
                   cgtn = parent=='news.cgtn.com' and child_host in {'livedoc.cgtn.com','liveru.cgtn.com','live.cgtn.com','livefr.cgtn.com','livees.cgtn.com','livear.cgtn.com'}
                   if child!=url and (parent==child_host or cgtn):
-                      return hls(fetch(child,variant=True),child,1)
+                      return hls(fetch(child,variant=True),child,1,info)
               return False
 
           def rows(data):
@@ -153,7 +139,7 @@ jobs:
               return [x for x in items if isinstance(x,dict) and x.get('vod_id') and isinstance(x.get('vod_name'),str)]
 
           def vod(url,data):
-              result = {'kind':'vod','catalog':True,'category':False,'search':False,'episodes':False,'manifest':False}
+              result = {'kind':'vod','catalog':True,'category':False,'search':False,'episodes':False,'manifest':None}
               available = {x['type_name']:x['type_id'] for x in data['class'] if isinstance(x,dict) and x.get('type_name') and x.get('type_id')}
               categories = '国产剧 大陆剧 内地剧 香港剧 港澳剧 台湾剧 韩国剧 韩剧 日本剧 日剧 美国剧 欧美剧 海外剧 泰剧 动作片 喜剧片 科幻片 剧情片 爱情片 动画片 动漫电影 纪录片 记录片 战争片 国产动漫 中国动漫 日本动漫 日韩动漫 欧美动漫 海外动漫 大陆综艺 港台综艺 日韩综艺 欧美综艺 短剧 演唱会 体育赛事'.split()
               result['categories'] = [name for name in categories if name in available]
@@ -184,14 +170,23 @@ jobs:
                       stream = media.group()
                       try:
                           if urlsplit(stream).hostname in MEDIA_HOSTS and stream.endswith('.m3u8'):
-                              result['manifest'] = hls(fetch(stream),stream)
+                              result['manifest'] = False
+                              for attempt in range(2):
+                                  try:
+                                      result['manifest'] = hls(fetch(stream),stream,info=result)
+                                      break
+                                  except urllib.error.HTTPError:
+                                      break
+                                  except (TimeoutError,ConnectionError,urllib.error.URLError):
+                                      if attempt:
+                                          break
                           else:
                               result['manifest'] = None
                       except Exception:
                           pass
               return result
 
-          MEDIA_HOSTS = {'v.gsuus.com','hn.bfvvs.com'}
+          MEDIA_HOSTS = {'v.gsuus.com','hn.bfvvs.com','play.hhuus.com','vod1.maowushi.com'}
 
           def probe(url):
               try:
@@ -232,9 +227,9 @@ jobs:
               source = Path('sources.txt')
               text = source.read_text(encoding='utf-8-sig') if source.exists() else ''
               existing = parse(text)
-              if not Path('report.json').exists() and '# V3 新增候选。' not in text:
+              if '# V4 新增候选。' not in text and load('report.json',{}).get('version') != 4:
                   additions = [name+' '+url for url,name in parse(PRESETS).items() if url not in existing]
-                  text = text.rstrip()+'\n# V3 新增候选。删行可移除，后续更新不再加回。仅保留有权使用的公开地址。\n# 频道参考 iptv-org/iptv、ralph2009/live 和 CGTN，名称及地区可用性以实际播放为准。\n'+'\n'.join(additions)+'\n'
+                  text = text.rstrip()+'\n# V4 新增候选。删行可移除，后续更新不再加回。仅保留有权使用的公开地址。\n'+'\n'.join(additions)+'\n'
               sources = parse(text)
               if not sources:
                   raise ValueError('清单为空，不覆盖旧订阅')
@@ -242,14 +237,20 @@ jobs:
               keys = {x['api']:x['key'] for x in load('tv.json',{}).get('sites',[]) if x.get('api') and x.get('key')}
               with ThreadPoolExecutor(max_workers=8) as pool:
                   checks = dict(zip(sources,pool.map(probe,sources)))
+              for url, check in checks.items():
+                  if '/provide/vod/' in url and check.get('kind') != 'vod':
+                      checks[url] = {}
+              if not any(c.get('kind') for c in checks.values()):
+                  raise ValueError('所有检查都失败，保留上次订阅')
               current = {}
               for url,res in checks.items():
                   prev = old.get(url,{})
-                  kind = res.get('kind') or prev.get('kind')
+                  kind = res.get('kind') or prev.get('kind') or ('vod' if '/provide/vod/' in url else None)
                   if kind=='hls' and group(sources[url],kind)=='画质测试':
                       kind='demo'
                   row = {'kind':kind,'failures':0 if res.get('kind') else min(3,prev.get('failures',0)+1)}
                   if kind=='vod':
+                      row['adSignal'] = res.get('adSignal') or prev.get('adSignal','unknown')
                       row['key'] = prev.get('key') or keys.get(url)
                       row['searchMiss'] = 0 if res.get('search') else min(3,prev.get('searchMiss',0)+1)
                       row['categories'] = res.get('categories') or prev.get('categories',[])
@@ -266,6 +267,13 @@ jobs:
                   active = not row['failures'] or (prev.get('active',False) and (row['failures']<3 or kind not in healthy))
                   if kind=='vod' and ((has_detail and row['detailMiss']>=3) or (not prev.get('active') and not checked.get('episodes'))):
                       active = False
+                  if kind == 'vod':
+                      # 新候选必须命中片名且能读取选集；抽检明确失败时不加入。
+                      if not (prev.get('active') or url in keys):
+                          active = bool(active and checked.get('category') and checked.get('search') and
+                                        checked.get('episodes') and checked.get('manifest') is not False)
+                      if name in HIDDEN:
+                          active = False
                   row['active'] = bool(active and kind)
                   item = {'name':name,'type':kind,'published':row['active'],'entry':bool(checked.get('kind'))}
                   if kind=='vod':
@@ -275,7 +283,7 @@ jobs:
                       # 模拟器实测综合点播可搜索，而远端机房会返回相同的热门列表；保留这一条本地备用。
                       enabled = row['active'] and (not searchable or row['searchMiss']<3 or urlsplit(url).hostname=='api.wujinapi.me')
                       item.update({k:checked.get(k) for k in ('category','search','episodes','manifest')})
-                      item['enabled'] = enabled
+                      item.update(enabled=enabled,adSignal=row['adSignal'],hidden=name in HIDDEN)
                   report.append(item)
                   if not row['active']:
                       continue
@@ -294,9 +302,19 @@ jobs:
                       item['group'] = title
               if not (sites or lines or groups or channels):
                   raise ValueError('无可发布线路，保留上次订阅')
+              # 有其他通过本轮检查的线路时，隐藏样片有明确插播标记的来源。混合片段只降级。
+              def signal(site):
+                  return current[site['api']]['adSignal']
+              if FILTER_ADS and any(signal(s) != 'cue' and s['searchable'] and checks[s['api']].get('episodes')
+                                    and checks[s['api']].get('search') and checks[s['api']].get('manifest') is not False for s in sites):
+                  omitted = {s['name'] for s in sites if signal(s) == 'cue'}
+                  sites = [s for s in sites if signal(s) != 'cue']
+                  for item in report:
+                      if item.get('adSignal') == 'cue' and item['name'] in omitted:
+                          item.update(published=False,enabled=False,adFiltered=True)
               def rank(site):
                   c = checks[site['api']]
-                  return (site['searchable'],bool(c.get('search') and c.get('episodes')),bool(c.get('manifest')),bool(c.get('category')))
+                  return (site['searchable'],bool(c.get('search') and c.get('episodes')),not FILTER_ADS or signal(site) not in ('cue','mixed'),bool(c.get('manifest')),bool(c.get('category')))
               sites.sort(key=rank,reverse=True)
               txt, m3u = [], ['#EXTM3U']
               for title in ['央视与国际','卫视','影视与文教','财经与生活','地方综合','画质测试']:
@@ -308,7 +326,7 @@ jobs:
               lives = [{'name':'电视直播','type':0,'url':BASE+'live.txt'}] if txt else []
               if sites or lives:lines.insert(0,{'name':'家庭影院','url':BASE+'tv.json'})
               if lines:groups.insert(0,{'sourceName':'我的线路','sourceUrl':BASE+'urls.json'})
-              summary = {'liveVerified':sum(i['entry'] and i['type']=='hls' for i in report),'version':3,'vod':len(sites),'search':sum(i.get('search') is True and i['published'] for i in report),
+              summary = {'liveVerified':sum(i['entry'] and i['type']=='hls' for i in report),'version':4,'vod':len(sites),'search':sum(i.get('search') is True and i['published'] for i in report),
                          'live':sum(len(v) for k,v in channels.items() if k!='画质测试'),
                          'groups':{k:len(v) for k,v in channels.items()},'items':report}
               source.write_text(text,encoding='utf-8')
@@ -321,12 +339,16 @@ jobs:
               Path('live.txt').write_text('\n'.join(txt)+'\n',encoding='utf-8')
               Path('live.m3u').write_text('\n'.join(m3u)+'\n',encoding='utf-8')
               with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as f:
-                  print(f"### 家庭影院 V3 · 点播 {len(sites)} / 搜索命中 {summary['search']} / 直播线路 {summary['live']}\n",file=f)
+                  print(f"### 家庭影院 V4 · 点播 {len(sites)} / 搜索命中 {summary['search']} / 直播线路 {summary['live']}\n",file=f)
                   print('搜索按样片核对。✓ 通过，× 此次未通过，— 未测试。电视端仍受网络和地域影响。\n',file=f)
                   print('|线路|入口|分类|片名|选集链接|播放清单|发布|\n|---|---|---|---|---|---|---|',file=f)
                   for i in report:
                       cells = [{True:'✓',False:'×',None:'—'}[i.get(k)] for k in ('entry','category','search','episodes','manifest','published')]
                       print('|'+i['name']+'|'+'|'.join(cells)+'|',file=f)
+                  for item in report:
+                      if item.get('adFiltered') or item.get('hidden') or item.get('adSignal') == 'mixed':
+                          note = '手动隐藏' if item.get('hidden') else '插播标记，已隐藏' if item.get('adFiltered') else '跨域短片段，仅降低优先级'
+                          print('\n'+item['name']+'：'+note,file=f)
                   for file in ('house.json','tv.json','live.txt','live.m3u','report.json'):
                       print('\n`'+BASE+file+'`',file=f)
               if not summary['search'] or not summary['live']:
