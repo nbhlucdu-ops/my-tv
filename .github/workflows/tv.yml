@@ -1,0 +1,143 @@
+name: 影视仓自动更新
+"on":
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */6 * * *'
+  push:
+    paths: ['.github/workflows/tv.yml', 'sources.txt']
+
+permissions:
+  contents: write
+concurrency:
+  group: tv-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: 检查公开线路并生成订阅
+        shell: python
+        run: |
+          import ipaddress, json, os, socket, urllib.request
+          from concurrent.futures import ThreadPoolExecutor
+          from pathlib import Path
+          from urllib.parse import urlsplit, quote
+
+          base = 'https://raw.githubusercontent.com/{}/{}/'.format(
+              os.environ['GITHUB_REPOSITORY'], quote(os.environ['GITHUB_REF_NAME'], safe='/'))
+          sample = '''# 每行：名称 空格 HTTPS地址（名称不含空格）。仅限可信、可公开分享的来源。
+          # 支持 TVBox 单线 JSON、影视仓多线 JSON 或 HLS 视频流。删除示例后换成自己的地址。
+          Apple测试片 https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/bipbop_16x9_variant.m3u8
+          '''
+          src = Path('sources.txt')
+          if not src.exists():
+              src.write_text(sample, encoding='utf-8')
+          sources = {}
+          for num, line in enumerate(src.read_text(encoding='utf-8-sig').splitlines(), 1):
+              line = line.strip()
+              if not line or line.startswith('#'):
+                  continue
+              parts = line.split()
+              if len(parts) != 2 or any(c in parts[0] for c in ',#$'):
+                  raise ValueError(f'sources.txt 第 {num} 行应为：名称 空格 HTTPS地址')
+              name, url = parts
+              u = urlsplit(url)
+              if (u.scheme != 'https' or not u.hostname or u.username is not None or u.query
+                      or u.fragment or u.port not in (None, 443) or any(c in url for c in ',#$\\')):
+                  raise ValueError(f'第 {num} 行仅支持不带账号、参数的公开 HTTPS 直链')
+              sources.setdefault(url, name)
+          if len(sources) > 60:
+              raise ValueError('最多 60 条不同地址')
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+
+          def detect(text):
+              if text.startswith('#EXTM3U') and ('#EXT-X-STREAM-INF:' in text or '#EXT-X-TARGETDURATION:' in text):
+                  return 'hls'
+              obj = json.loads(text)
+              if not isinstance(obj, dict):
+                  raise ValueError('不是配置文件')
+              for key, field in [('sites','api'), ('lives','url'), ('urls','url')]:
+                  rows = obj.get(key)
+                  if isinstance(rows, list) and any(isinstance(item, dict) and isinstance(item.get(field), str)
+                          and item[field].strip() for item in rows):
+                      return 'multi' if key == 'urls' else 'single'
+              raise ValueError('没有可识别的线路')
+
+          def probe(url):
+              try:
+                  ips = socket.getaddrinfo(urlsplit(url).hostname, 443, type=socket.SOCK_STREAM)
+                  if not ips or not all(ipaddress.ip_address(i[4][0]).is_global for i in ips):
+                      return None
+                  opener = urllib.request.build_opener(NoRedirect())
+                  with opener.open(url, timeout=12) as r:
+                      data = r.read(2097153)
+                      if len(data) <= 2097152:
+                          return detect(data.decode('utf-8-sig').strip())
+              except Exception as error:
+                  print('检查未通过:', type(error).__name__)
+              return None
+
+          def save(file, obj):
+              Path(file).write_text(json.dumps(obj, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+
+          state = Path('status.json')
+          old = json.loads(state.read_text(encoding='utf-8')) if state.exists() else {}
+          current = {}
+          with ThreadPoolExecutor(max_workers=6) as pool:
+              for url, kind in zip(sources, pool.map(probe, sources)):
+                  prev = old.get(url, {})
+                  current[url] = {'kind': kind or prev.get('kind'),
+                                  'failures': 0 if kind else min(3, prev.get('failures',0)+1)}
+          good = sum(r['failures'] == 0 for r in current.values())
+          # 所有探测都失败时，保留上次发布且未被手动删除的线路。
+          groups, lines, streams = [], [], []
+          for url, row in current.items():
+              active = row['kind'] and (row['failures'] < 3 if good else old.get(url, {}).get('active'))
+              row['active'] = bool(active)
+              if not active:
+                  continue
+              name = sources[url]
+              if row['kind'] == 'multi':
+                  groups.append({'sourceName': name, 'sourceUrl': url})
+              elif row['kind'] == 'single':
+                  lines.append({'name': name, 'url': url})
+              else:
+                  streams.append(f'{name},{url}')
+          if streams:
+              lines.append({'name':'我的播放列表','url':base+'live.json'})
+          if lines:
+              groups.insert(0, {'sourceName':'我的线路','sourceUrl':base+'urls.json'})
+          save('status.json', current)
+          save('house.json', {'storeHouse': groups})
+          save('urls.json', {'urls': lines})
+          save('live.json', {'sites':[], 'lives':[{'name':'我的播放列表', 'type':0, 'url':base+'live.txt'}] if streams else []})
+          Path('live.txt').write_text('我的播放列表,#genre#\n'+'\n'.join(streams)+'\n', encoding='utf-8')
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as report:
+              print(f'检查通过 {good}/{len(sources)}，发布仓库数 {len(groups)}。\n', file=report)
+              print('多仓地址：`'+base+'house.json`\n', file=report)
+              if lines:
+                  print('多线地址：`'+base+'urls.json`\n', file=report)
+              if streams:
+                  print('直播列表：`'+base+'live.txt`\n', file=report)
+              if not groups:
+                  print('尚无可发布的线路，请编辑 sources.txt，检查地址和格式。', file=report)
+          if good < len(sources) or not groups:
+              print('::warning::部分或全部线路未通过检查，请查看 status.json 和运行摘要。')
+      - name: 保存变更到本仓库
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- sources.txt house.json urls.json live.json live.txt status.json
+          if ! git diff --cached --quiet; then
+            git commit -m '更新影视仓订阅和检查结果'
+            git push
+          fi
