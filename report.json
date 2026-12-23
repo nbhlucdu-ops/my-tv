@@ -1,5 +1,5 @@
 {
-  "liveVerified": 33,
+  "liveVerified": 34,
   "version": 5,
   "vod": 5,
   "search": 4,
@@ -59,7 +59,7 @@
       "published": true,
       "entry": true,
       "category": true,
-      "search": true,
+      "search": false,
       "episodes": true,
       "manifest": null,
       "enabled": true,
@@ -230,14 +230,14 @@
       "name": "宜昌三峡综合",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "地方综合"
     },
     {
       "name": "宜昌文旅生活",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "影视与文教"
     },
     {
@@ -251,14 +251,14 @@
       "name": "上虞3新商都",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "地方综合"
     },
     {
       "name": "上虞經濟文化",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "影视与文教"
     },
     {
@@ -300,7 +300,7 @@
       "name": "新昌新聞綜合",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "地方综合"
     },
     {
@@ -390,13 +390,13 @@
       "name": "360点播",
       "type": "vod",
       "published": true,
-      "entry": false,
-      "category": null,
-      "search": null,
-      "episodes": null,
-      "manifest": null,
+      "entry": true,
+      "category": true,
+      "search": true,
+      "episodes": true,
+      "manifest": true,
       "enabled": true,
-      "adSignal": "mixed",
+      "adSignal": "none",
       "hidden": false
     },
     {
