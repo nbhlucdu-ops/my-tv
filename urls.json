@@ -3,6 +3,14 @@
     {
       "name": "家庭影院",
       "url": "https://raw.githubusercontent.com/nbhlucdu-ops/my-tv/main/tv.json"
+    },
+    {
+      "name": "饭太硬",
+      "url": "https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/fantaiying.json"
+    },
+    {
+      "name": "肥猫",
+      "url": "https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/feimao.json"
     }
   ]
 }

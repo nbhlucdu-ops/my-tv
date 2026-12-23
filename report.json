@@ -1,15 +1,15 @@
 {
-  "liveVerified": 34,
+  "liveVerified": 31,
   "version": 4,
   "vod": 5,
   "search": 5,
   "live": 36,
   "groups": {
     "画质测试": 2,
-    "央视与国际": 3,
+    "央视与国际": 1,
     "卫视": 7,
-    "影视与文教": 6,
-    "地方综合": 15,
+    "影视与文教": 7,
+    "地方综合": 16,
     "财经与生活": 5
   },
   "items": [
@@ -37,16 +37,14 @@
     {
       "name": "CGTN新闻",
       "type": "hls",
-      "published": true,
-      "entry": false,
-      "group": "央视与国际"
+      "published": false,
+      "entry": false
     },
     {
       "name": "CGTN纪录",
       "type": "hls",
-      "published": true,
-      "entry": false,
-      "group": "央视与国际"
+      "published": false,
+      "entry": false
     },
     {
       "name": "大兔子4K",
@@ -230,15 +228,17 @@
     },
     {
       "name": "宜昌三峡综合",
-      "type": null,
-      "published": false,
-      "entry": false
+      "type": "hls",
+      "published": true,
+      "entry": true,
+      "group": "地方综合"
     },
     {
       "name": "宜昌文旅生活",
-      "type": null,
-      "published": false,
-      "entry": false
+      "type": "hls",
+      "published": true,
+      "entry": true,
+      "group": "影视与文教"
     },
     {
       "name": "浙江国际",
@@ -258,21 +258,21 @@
       "name": "上虞經濟文化",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "影视与文教"
     },
     {
       "name": "余姚姚江文化",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "影视与文教"
     },
     {
       "name": "余姚新闻综合",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "地方综合"
     },
     {
@@ -356,14 +356,14 @@
       "name": "萧山新闻综合",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "地方综合"
     },
     {
       "name": "蕭山生活頻道",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "财经与生活"
     },
     {
@@ -437,6 +437,18 @@
       "enabled": false,
       "adSignal": "unknown",
       "hidden": false
+    },
+    {
+      "name": "饭太硬",
+      "type": "single",
+      "published": true,
+      "entry": true
+    },
+    {
+      "name": "肥猫",
+      "type": "single",
+      "published": true,
+      "entry": true
     }
   ]
 }
