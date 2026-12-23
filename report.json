@@ -1,6 +1,6 @@
 {
   "liveVerified": 31,
-  "version": 4,
+  "version": 5,
   "vod": 5,
   "search": 5,
   "live": 36,
@@ -109,7 +109,7 @@
       "name": "东方卫视",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "卫视"
     },
     {
@@ -251,28 +251,28 @@
       "name": "上虞3新商都",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "地方综合"
     },
     {
       "name": "上虞經濟文化",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "影视与文教"
     },
     {
       "name": "余姚姚江文化",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "影视与文教"
     },
     {
       "name": "余姚新闻综合",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "地方综合"
     },
     {
@@ -286,14 +286,14 @@
       "name": "嵊州综合",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "地方综合"
     },
     {
       "name": "新昌休闲影视",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "影视与文教"
     },
     {
@@ -363,7 +363,7 @@
       "name": "蕭山生活頻道",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "财经与生活"
     },
     {
@@ -396,7 +396,7 @@
       "episodes": true,
       "manifest": true,
       "enabled": true,
-      "adSignal": "none",
+      "adSignal": "mixed",
       "hidden": false
     },
     {
@@ -437,6 +437,18 @@
       "enabled": false,
       "adSignal": "unknown",
       "hidden": false
+    },
+    {
+      "name": "饭太硬",
+      "type": "single",
+      "published": true,
+      "entry": true
+    },
+    {
+      "name": "肥猫",
+      "type": "single",
+      "published": true,
+      "entry": true
     },
     {
       "name": "饭太硬",

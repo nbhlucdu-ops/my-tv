@@ -62,3 +62,6 @@ CGTN阿语 https://news.cgtn.com/resource/live/arabic/cgtn-a.m3u8
 索尼点播 https://suoniapi.com/api.php/provide/vod/from/snm3u8/
 饭太硬 https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/fantaiying.json
 肥猫 https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/feimao.json
+# V5 新增镜像与聚合源。删行可移除，后续更新不再加回。仅保留有权使用的公开地址。
+饭太硬 https://cdn.jsdelivr.net/gh/xycvip/tvbox-ysc-config@main/output/fantaiying.json
+肥猫 https://cdn.jsdelivr.net/gh/xycvip/tvbox-ysc-config@main/output/feimao.json

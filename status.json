@@ -174,7 +174,7 @@
   },
   "https://bp-resource-dfl.bestv.cn/148/3/video.m3u8": {
     "kind": "hls",
-    "failures": 0,
+    "failures": 1,
     "active": true
   },
   "https://event.pull.hebtv.com/live/live101.m3u8": {
@@ -279,22 +279,22 @@
   },
   "https://l.cztvcloud.com/channels/lantian/SXshangyu3/720p.m3u8": {
     "kind": "hls",
-    "failures": 0,
+    "failures": 1,
     "active": true
   },
   "https://l.cztvcloud.com/channels/lantian/SXshangyu2/720p.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 0,
     "active": true
   },
   "https://l.cztvcloud.com/channels/lantian/SXyuyao3/720p.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 0,
     "active": true
   },
   "https://l.cztvcloud.com/channels/lantian/SXyuyao1/720p.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 0,
     "active": true
   },
   "https://jwcdnqx.hebyun.com.cn/live/xlzh/1500k/tzwj_video.m3u8": {
@@ -304,12 +304,12 @@
   },
   "https://l.cztvcloud.com/channels/lantian/SXshengzhou1/720p.m3u8": {
     "kind": "hls",
-    "failures": 0,
+    "failures": 1,
     "active": true
   },
   "https://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8": {
     "kind": "hls",
-    "failures": 0,
+    "failures": 1,
     "active": true
   },
   "https://l.cztvcloud.com/channels/lantian/SXxinchang1/720p.m3u8": {
@@ -354,12 +354,12 @@
   },
   "https://l.cztvcloud.com/channels/lantian/SXxiaoshan1/720p.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 2,
     "active": true
   },
   "https://l.cztvcloud.com/channels/lantian/SXxiaoshan2/720p.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 0,
     "active": true
   },
   "https://srs.iybtv.cn/video/YBTV11/index.m3u8": {
@@ -404,7 +404,7 @@
   "https://360zy.com/api.php/provide/vod/": {
     "kind": "vod",
     "failures": 0,
-    "adSignal": "none",
+    "adSignal": "mixed",
     "key": "vod6",
     "searchMiss": 0,
     "categories": [
@@ -436,22 +436,22 @@
   },
   "https://bfzyapi.com/api.php/provide/vod/": {
     "kind": "vod",
-    "failures": 2,
+    "failures": 3,
     "adSignal": "unknown",
     "key": "vod7",
-    "searchMiss": 2,
+    "searchMiss": 3,
     "categories": [],
-    "detailMiss": 2,
+    "detailMiss": 3,
     "active": false
   },
   "https://cj.ffzyapi.com/api.php/provide/vod/from/ffm3u8/": {
     "kind": "vod",
-    "failures": 2,
+    "failures": 3,
     "adSignal": "unknown",
     "key": "vod8",
-    "searchMiss": 2,
+    "searchMiss": 3,
     "categories": [],
-    "detailMiss": 2,
+    "detailMiss": 3,
     "active": false
   },
   "https://suoniapi.com/api.php/provide/vod/from/snm3u8/": {
@@ -459,7 +459,7 @@
     "failures": 0,
     "adSignal": "unknown",
     "key": "vod9",
-    "searchMiss": 2,
+    "searchMiss": 3,
     "categories": [
       "国产剧",
       "韩剧",
@@ -495,6 +495,16 @@
     "active": true
   },
   "https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/feimao.json": {
+    "kind": "single",
+    "failures": 0,
+    "active": true
+  },
+  "https://cdn.jsdelivr.net/gh/xycvip/tvbox-ysc-config@main/output/fantaiying.json": {
+    "kind": "single",
+    "failures": 0,
+    "active": true
+  },
+  "https://cdn.jsdelivr.net/gh/xycvip/tvbox-ysc-config@main/output/feimao.json": {
     "kind": "single",
     "failures": 0,
     "active": true
