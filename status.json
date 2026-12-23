@@ -174,7 +174,7 @@
   },
   "https://bp-resource-dfl.bestv.cn/148/3/video.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 0,
     "active": true
   },
   "https://event.pull.hebtv.com/live/live101.m3u8": {
@@ -279,12 +279,12 @@
   },
   "https://l.cztvcloud.com/channels/lantian/SXshangyu3/720p.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 2,
     "active": true
   },
   "https://l.cztvcloud.com/channels/lantian/SXshangyu2/720p.m3u8": {
     "kind": "hls",
-    "failures": 0,
+    "failures": 1,
     "active": true
   },
   "https://l.cztvcloud.com/channels/lantian/SXyuyao3/720p.m3u8": {
@@ -304,17 +304,17 @@
   },
   "https://l.cztvcloud.com/channels/lantian/SXshengzhou1/720p.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 0,
     "active": true
   },
   "https://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 0,
     "active": true
   },
   "https://l.cztvcloud.com/channels/lantian/SXxinchang1/720p.m3u8": {
     "kind": "hls",
-    "failures": 0,
+    "failures": 1,
     "active": true
   },
   "https://live.wjyanghu.com/live/CH1.m3u8": {
@@ -354,7 +354,7 @@
   },
   "https://l.cztvcloud.com/channels/lantian/SXxiaoshan1/720p.m3u8": {
     "kind": "hls",
-    "failures": 2,
+    "failures": 0,
     "active": true
   },
   "https://l.cztvcloud.com/channels/lantian/SXxiaoshan2/720p.m3u8": {
@@ -403,10 +403,10 @@
   },
   "https://360zy.com/api.php/provide/vod/": {
     "kind": "vod",
-    "failures": 0,
+    "failures": 1,
     "adSignal": "mixed",
     "key": "vod6",
-    "searchMiss": 0,
+    "searchMiss": 1,
     "categories": [
       "国产剧",
       "香港剧",
@@ -431,7 +431,7 @@
       "日韩综艺",
       "欧美综艺"
     ],
-    "detailMiss": 0,
+    "detailMiss": 1,
     "active": true
   },
   "https://bfzyapi.com/api.php/provide/vod/": {
@@ -488,16 +488,6 @@
     ],
     "detailMiss": 0,
     "active": false
-  },
-  "https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/fantaiying.json": {
-    "kind": "single",
-    "failures": 0,
-    "active": true
-  },
-  "https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/feimao.json": {
-    "kind": "single",
-    "failures": 0,
-    "active": true
   },
   "https://cdn.jsdelivr.net/gh/xycvip/tvbox-ysc-config@main/output/fantaiying.json": {
     "kind": "single",

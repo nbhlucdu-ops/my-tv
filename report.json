@@ -1,8 +1,8 @@
 {
-  "liveVerified": 31,
+  "liveVerified": 33,
   "version": 5,
   "vod": 5,
-  "search": 5,
+  "search": 4,
   "live": 36,
   "groups": {
     "画质测试": 2,
@@ -109,7 +109,7 @@
       "name": "东方卫视",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "卫视"
     },
     {
@@ -258,7 +258,7 @@
       "name": "上虞經濟文化",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "影视与文教"
     },
     {
@@ -286,21 +286,21 @@
       "name": "嵊州综合",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "地方综合"
     },
     {
       "name": "新昌休闲影视",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "影视与文教"
     },
     {
       "name": "新昌新聞綜合",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "地方综合"
     },
     {
@@ -356,7 +356,7 @@
       "name": "萧山新闻综合",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "地方综合"
     },
     {
@@ -390,11 +390,11 @@
       "name": "360点播",
       "type": "vod",
       "published": true,
-      "entry": true,
-      "category": true,
-      "search": true,
-      "episodes": true,
-      "manifest": true,
+      "entry": false,
+      "category": null,
+      "search": null,
+      "episodes": null,
+      "manifest": null,
       "enabled": true,
       "adSignal": "mixed",
       "hidden": false
@@ -437,18 +437,6 @@
       "enabled": false,
       "adSignal": "unknown",
       "hidden": false
-    },
-    {
-      "name": "饭太硬",
-      "type": "single",
-      "published": true,
-      "entry": true
-    },
-    {
-      "name": "肥猫",
-      "type": "single",
-      "published": true,
-      "entry": true
     },
     {
       "name": "饭太硬",
