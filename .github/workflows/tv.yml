@@ -24,163 +24,321 @@ jobs:
       - name: 检查公开线路并生成订阅
         shell: python
         run: |
-          import ipaddress, json, os, socket, urllib.request
+          import ipaddress, json, os, re, socket, urllib.request
+          from collections import defaultdict
           from concurrent.futures import ThreadPoolExecutor
           from pathlib import Path
-          from urllib.parse import urlsplit, quote
+          from urllib.parse import quote, urlencode, urljoin, urlsplit
 
-          base = 'https://raw.githubusercontent.com/{}/{}/'.format(
-              os.environ['GITHUB_REPOSITORY'], quote(os.environ['GITHUB_REF_NAME'], safe='/'))
-          sample = '''# 每行：名称 空格 HTTPS地址（名称不含空格）。仅限可信、可公开分享的来源。
-          # 支持 TVBox 单线 JSON、影视仓多线 JSON 或 HLS 视频流。删除示例后换成自己的地址。
-          Apple测试片 https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/bipbop_16x9_variant.m3u8
-          '''
-          src = Path('sources.txt')
-          if not src.exists():
-              src.write_text(sample, encoding='utf-8')
-          # 将新清单追加一次。之后由 sources.txt 管理，删除的项目不会被重新加回。
-          presets = [
-              '央视一套 https://liveplay-srs.voc.com.cn/hls/tv/134_180adf.m3u8',
-              '东方卫视国际 https://restream.pdtvhd.com/memfs/0b1b95c9-3543-4af9-9fdb-cf45f1602f17.m3u8',
-              'CGTN新闻 https://news.cgtn.com/resource/live/english/cgtn-news.m3u8',
-              'CGTN纪录 https://news.cgtn.com/resource/live/document/cgtn-doc.m3u8',
-              '大兔子4K https://distribution.bbb3d.renderfarming.net/video/mp4/bbb_sunflower_2160p_30fps_normal.mp4',
-              '综合点播 https://api.wujinapi.me/api.php/provide/vod/',
-          ]
-          if not Path('tv.json').exists():
-              text = src.read_text(encoding='utf-8-sig')
-              existing = {x.split()[-1] for x in text.splitlines() if x.strip() and not x.strip().startswith('#')}
-              extra = [line for line in presets if line.split()[-1] not in existing]
-              notes = ['# 电视版 v2。也支持 JSON 点播 API 与 MP4 直链。删除不需要的线路即可。',
-                       '# 直播参考 https://github.com/iptv-org/iptv 和 CGTN。',
-                       '# Big Buck Bunny (c) 2008 Blender Foundation, CC BY 3.0 https://bigbuckbunny.org/']
-              src.write_text(text.rstrip()+'\n'+'\n'.join(notes+extra)+'\n', encoding='utf-8')
-          sources = {}
-          for num, line in enumerate(src.read_text(encoding='utf-8-sig').splitlines(), 1):
-              line = line.strip()
-              if not line or line.startswith('#'):
-                  continue
-              parts = line.split()
-              if len(parts) != 2 or any(c in parts[0] for c in ',#$'):
-                  raise ValueError(f'sources.txt 第 {num} 行应为：名称 空格 HTTPS地址')
-              name, url = parts
+          BASE = 'https://raw.githubusercontent.com/{}/{}/'.format(os.environ['GITHUB_REPOSITORY'], quote(os.environ['GITHUB_REF_NAME']))
+          PRESETS = '''量子点播 https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/
+          红牛点播 https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8/
+          东方卫视 https://bp-resource-dfl.bestv.cn/148/3/video.m3u8
+          河北卫视 https://event.pull.hebtv.com/live/live101.m3u8
+          苏州4K https://tylive.kan0512.com/norecord/csztv4k_4k.m3u8
+          延边卫视 https://srs.iyb983.cn/video/CYS/index.m3u8
+          浙江卫视 https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8
+          CGTN法语 https://news.cgtn.com/resource/live/french/cgtn-f.m3u8
+          CGTN俄语 https://news.cgtn.com/resource/live/russian/cgtn-r.m3u8
+          CGTN西语 https://news.cgtn.com/resource/live/espanol/cgtn-e.m3u8
+          CGTN阿语 https://news.cgtn.com/resource/live/arabic/cgtn-a.m3u8
+          安徽卫视 https://restream.pdtvhd.com/memfs/c1cd2ed0-3b2b-4c25-af98-a7fb0b1eb130.m3u8
+          安顺新闻综合 https://hplayer1.juyun.tv/camera/154379194.m3u8
+          东莞新闻综合 https://stream.sun0769.com/dgrtv1/mp4tv1_800/index.m3u8
+          广州综合 https://tencentplaybusiness.gztv.com/live/zonghes.m3u8
+          湖南经视 https://p8.vzan.com/slowlive/415983998730568937/live.m3u8
+          江苏公共新闻 https://jiangning-tv-playing-t.cm.jstv.com/jiangning-tv/jnxwzh.m3u8
+          兰州新闻综合 https://liveplus.lzr.com.cn/xwzh/HD/live.m3u8
+          兰州文旅 https://liveplus.lzr.com.cn/wlpd/HD/live.m3u8
+          西藏藏语 https://live.vtibet.cn/live/ZYWS20261016.stream.m3u8
+          宜昌三峡综合 https://liveplay.ycrmt.cn/sxgd/zhpd.m3u8
+          宜昌文旅生活 https://liveplay.ycrmt.cn/sxgd/lysh.m3u8
+          浙江国际 https://ali-m-l.cztv.com/channels/lantian/channel10/1080p.m3u8
+          上虞3新商都 https://l.cztvcloud.com/channels/lantian/SXshangyu3/720p.m3u8
+          上虞經濟文化 https://l.cztvcloud.com/channels/lantian/SXshangyu2/720p.m3u8
+          余姚姚江文化 https://l.cztvcloud.com/channels/lantian/SXyuyao3/720p.m3u8
+          余姚新闻综合 https://l.cztvcloud.com/channels/lantian/SXyuyao1/720p.m3u8
+          兴隆综合 https://jwcdnqx.hebyun.com.cn/live/xlzh/1500k/tzwj_video.m3u8
+          嵊州综合 https://l.cztvcloud.com/channels/lantian/SXshengzhou1/720p.m3u8
+          新昌休闲影视 https://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8
+          新昌新聞綜合 https://l.cztvcloud.com/channels/lantian/SXxinchang1/720p.m3u8
+          武进新闻 https://live.wjyanghu.com/live/CH1.m3u8
+          武进生活 https://live.wjyanghu.com/live/CH2.m3u8
+          浙江教科 https://ali-m-l.cztv.com/channels/lantian/channel004/1080p.m3u8
+          浙江新闻 https://ali-m-l.cztv.com/channels/lantian/channel007/1080p.m3u8
+          浙江民生 https://ali-m-l.cztv.com/channels/lantian/channel006/1080p.m3u8
+          浙江经济 https://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8
+          浙江钱江 https://ali-m-l.cztv.com/channels/lantian/channel002/1080p.m3u8
+          萧山新闻综合 https://l.cztvcloud.com/channels/lantian/SXxiaoshan1/720p.m3u8
+          蕭山生活頻道 https://l.cztvcloud.com/channels/lantian/SXxiaoshan2/720p.m3u8
+          延边汉语综合 https://srs.iybtv.cn/video/YBTV11/index.m3u8'''
+          LIMIT = 2097152
+
+          def load(filename, default):
+              f = Path(filename)
+              return json.loads(f.read_text(encoding='utf-8-sig')) if f.exists() else default
+
+          def save(filename, obj):
+              Path(filename).write_text(json.dumps(obj, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+
+          def validate(url,variant=False):
               u = urlsplit(url)
-              if (u.scheme != 'https' or not u.hostname or u.username is not None or u.query
-                      or u.fragment or u.port not in (None, 443) or any(c in url for c in ',#$\\')):
-                  raise ValueError(f'第 {num} 行仅支持不带账号、参数的公开 HTTPS 直链')
-              sources.setdefault(url, name)
-          if len(sources) > 60:
-              raise ValueError('最多 60 条不同地址')
+              if (u.scheme != 'https' or not u.hostname or u.username is not None or u.port not in (None,443)
+                      or (not variant and ('?' in url or u.query)) or u.fragment or any(c in url for c in ',#$\\') or not url.isascii()):
+                  raise ValueError('只支持无参数的公开 HTTPS 直链')
+              return u
+
+          def parse(text):
+              out = {}
+              for i,line in enumerate(text.splitlines(),1):
+                  line = line.strip()
+                  if not line or line.startswith('#'):
+                      continue
+                  parts = line.split()
+                  if len(parts)!=2 or any(c in parts[0] for c in ',#$|<>'):
+                      raise ValueError(f'sources.txt 第{i}行应为：名称 空格 HTTPS地址')
+                  name,url = parts
+                  validate(url)
+                  out.setdefault(url,name)
+              if len(out)>160:
+                  raise ValueError('最多可配置 160 个不同入口')
+              return out
 
           class NoRedirect(urllib.request.HTTPRedirectHandler):
-              def redirect_request(self, *args):
+              def redirect_request(self,*args):
                   return None
 
-          def detect(text):
-              if text.startswith('#EXTM3U') and ('#EXT-X-STREAM-INF:' in text or '#EXT-X-TARGETDURATION:' in text):
-                  return 'hls'
-              obj = json.loads(text)
-              if not isinstance(obj, dict):
-                  raise ValueError('不是配置文件')
-              if (isinstance(obj.get('list'), list) and isinstance(obj.get('class'), list)
-                      and any(isinstance(x,dict) and x.get('vod_id') and x.get('vod_name') for x in obj['list'])
-                      and any(isinstance(x,dict) and x.get('type_name') for x in obj['class'])):
-                  return 'vod'
-              for key, field in [('sites','api'), ('lives','url'), ('urls','url')]:
-                  rows = obj.get(key)
-                  if isinstance(rows, list) and any(isinstance(item, dict) and isinstance(item.get(field), str)
-                          and item[field].strip() for item in rows):
-                      return 'multi' if key == 'urls' else 'single'
-              raise ValueError('没有可识别的线路')
+          def fetch(url, args=None, head=False, variant=False):
+              host = validate(url,variant).hostname
+              ips = socket.getaddrinfo(host,443,type=socket.SOCK_STREAM)
+              if not ips or not all(ipaddress.ip_address(i[4][0]).is_global for i in ips):
+                  raise ValueError('非公开地址')
+              target = url + ('?'+urlencode(args) if args else '')
+              with urllib.request.build_opener(NoRedirect()).open(target,timeout=8) as r:
+                  if head:
+                      return r.read(12)
+                  data = r.read(LIMIT+1)
+                  if len(data)>LIMIT:
+                      raise ValueError('超过 2 MiB')
+                  return data.decode('utf-8-sig').strip()
+
+          def hls(text,url,depth=0):
+              if not text.startswith('#EXTM3U'):
+                  return False
+              lines = [x.strip() for x in text.splitlines() if x.strip()]
+              if '#EXT-X-TARGETDURATION:' in text:
+                  segment = False
+                  for line in lines:
+                      if line.startswith('#EXTINF:'):
+                          segment = True
+                      elif segment and not line.startswith('#'):
+                          return urlsplit(urljoin(url,line)).scheme in ('https','http')
+                  return False
+              if depth or '#EXT-X-STREAM-INF:' not in text:
+                  return False
+              for a,b in zip(lines,lines[1:]):
+                  if not a.startswith('#EXT-X-STREAM-INF:') or b.startswith('#'):
+                      continue
+                  child = urljoin(url,b)
+                  parent,child_host = urlsplit(url).hostname,urlsplit(child).hostname
+                  cgtn = parent=='news.cgtn.com' and child_host in {'livedoc.cgtn.com','liveru.cgtn.com','live.cgtn.com','livefr.cgtn.com','livees.cgtn.com','livear.cgtn.com'}
+                  if child!=url and (parent==child_host or cgtn):
+                      return hls(fetch(child,variant=True),child,1)
+              return False
+
+          def rows(data):
+              items = data.get('list') if isinstance(data,dict) else None
+              if not isinstance(items,list):
+                  return []
+              return [x for x in items if isinstance(x,dict) and x.get('vod_id') and isinstance(x.get('vod_name'),str)]
+
+          def vod(url,data):
+              result = {'kind':'vod','catalog':True,'category':False,'search':False,'episodes':False,'manifest':False}
+              available = {x['type_name']:x['type_id'] for x in data['class'] if isinstance(x,dict) and x.get('type_name') and x.get('type_id')}
+              categories = '国产剧 大陆剧 内地剧 香港剧 港澳剧 台湾剧 韩国剧 韩剧 日本剧 日剧 美国剧 欧美剧 海外剧 泰剧 动作片 喜剧片 科幻片 剧情片 爱情片 动画片 动漫电影 纪录片 记录片 战争片 国产动漫 中国动漫 日本动漫 日韩动漫 欧美动漫 海外动漫 大陆综艺 港台综艺 日韩综艺 欧美综艺 短剧 演唱会 体育赛事'.split()
+              result['categories'] = [name for name in categories if name in available]
+              def query(**args):
+                  try:
+                      return rows(json.loads(fetch(url,dict(ac='detail',**args))))
+                  except Exception:
+                      return []
+              sample = []
+              if available:
+                  cat = result['categories'][0] if result['categories'] else next(iter(available))
+                  sample = query(t=available[cat],pg=1)
+                  result['category'] = bool(sample)
+              for term in ('新聊斋','流浪地球'):
+                  hit = next((x for x in query(wd=term) if x['vod_name'].strip()==term),None)
+                  if hit:
+                      result['search'] = True
+                      break
+              choice = hit or next(iter(sample or rows(data)),None)
+              if choice:
+                  items = query(ids=choice['vod_id'])
+                  details = next((x for x in items if str(x['vod_id'])==str(choice['vod_id'])),{})
+                  links = str(details.get('vod_play_url') or '')
+                  media = re.search(r'https://[^\s#$?]+?\.(?:m3u8|mp4)(?=[$#?]|$)',links)
+                  result['episodes'] = bool(media)
+                  # 仅抽检已知媒体域名的公开清单，不访问任意站点下发的链接。
+                  if media and links[media.end():media.end()+1]!='?':
+                      stream = media.group()
+                      try:
+                          if urlsplit(stream).hostname in MEDIA_HOSTS and stream.endswith('.m3u8'):
+                              result['manifest'] = hls(fetch(stream),stream)
+                          else:
+                              result['manifest'] = None
+                      except Exception:
+                          pass
+              return result
+
+          MEDIA_HOSTS = {'v.gsuus.com','hn.bfvvs.com'}
 
           def probe(url):
               try:
-                  ips = socket.getaddrinfo(urlsplit(url).hostname, 443, type=socket.SOCK_STREAM)
-                  if not ips or not all(ipaddress.ip_address(i[4][0]).is_global for i in ips):
-                      return None
-                  opener = urllib.request.build_opener(NoRedirect())
-                  with opener.open(url, timeout=12) as r:
-                      if urlsplit(url).path.lower().endswith('.mp4'):
-                          return 'mp4' if r.read(12)[4:8] == b'ftyp' else None
-                      data = r.read(2097153)
-                      if len(data) <= 2097152:
-                          return detect(data.decode('utf-8-sig').strip())
-              except Exception as error:
-                  print('检查未通过:', type(error).__name__)
-              return None
+                  if url.lower().endswith('.mp4'):
+                      return {'kind':'mp4'} if fetch(url,head=True)[4:8]==b'ftyp' else {}
+                  text = fetch(url)
+                  if text.startswith('#EXTM3U'):
+                      if '#EXT-X-ENDLIST' in text and 'apple.com/' not in url:
+                          return {'kind':'demo'} if hls(text,url) else {}
+                      return {'kind':'hls'} if hls(text,url) else {}
+                  data = json.loads(text)
+                  if not isinstance(data,dict):
+                      return {}
+                  if isinstance(data.get('class'),list) and data['class'] and rows(data):
+                      return vod(url,data)
+                  for key,field in [('sites','api'),('lives','url'),('urls','url')]:
+                      items = data.get(key)
+                      if isinstance(items,list) and any(isinstance(x,dict) and x.get(field) for x in items):
+                          return {'kind':'multi' if key=='urls' else 'single'}
+              except Exception as exc:
+                  return {'error': type(exc).__name__}
+              return {}
 
-          def save(file, obj):
-              Path(file).write_text(json.dumps(obj, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+          def group(name,kind):
+              if kind in ('mp4','demo') or '测试片' in name:
+                  return '画质测试'
+              if name.startswith(('CCTV','央视','CGTN','CETV')):
+                  return '央视与国际'
+              if '卫视' in name or name=='浙江国际':
+                  return '卫视'
+              if any(x in name for x in ('影视','少儿','文旅','教科','文化','4K')):
+                  return '影视与文教'
+              if '经济' in name or '经视' in name or '生活' in name or '民生' in name:
+                  return '财经与生活'
+              return '地方综合'
 
-          state = Path('status.json')
-          old = json.loads(state.read_text(encoding='utf-8')) if state.exists() else {}
-          current = {}
-          with ThreadPoolExecutor(max_workers=6) as pool:
-              for url, kind in zip(sources, pool.map(probe, sources)):
-                  prev = old.get(url, {})
-                  current[url] = {'kind': kind or prev.get('kind'),
-                                  'failures': 0 if kind else min(3, prev.get('failures',0)+1)}
-          good = sum(r['failures'] == 0 for r in current.values())
-          # 所有探测都失败时，保留上次发布且未被手动删除的线路。
-          groups, lines, streams, sites, demos = [], [], [], [], []
-          for url, row in current.items():
-              active = row['kind'] and (row['failures'] < 3 if good else old.get(url, {}).get('active'))
-              row['active'] = bool(active)
-              if not active:
-                  continue
-              name = sources[url]
-              if row['kind'] == 'vod':
-                  sites.append({'key':'vod'+str(len(sites)+1), 'name':name, 'type':1, 'api':url,
-                                'searchable':1, 'quickSearch':1, 'filterable':0})
-                  if urlsplit(url).hostname == 'api.wujinapi.me':
-                      sites[-1]['categories'] = ['动作片','喜剧片','科幻片','剧情片','爱情片','动画片','纪录片',
-                          '国产剧','香港剧','台湾剧','美国剧','韩国剧','日本剧','国产动漫','日韩动漫','欧美动漫',
-                          '大陆综艺','港台综艺','日韩综艺','欧美综艺','演唱会','体育赛事']
-              elif row['kind'] == 'mp4' or name == 'Apple测试片':
-                  demos.append(f'{name},{url}')
-              elif row['kind'] == 'multi':
-                  groups.append({'sourceName': name, 'sourceUrl': url})
-              elif row['kind'] == 'single':
-                  lines.append({'name': name, 'url': url})
-              else:
-                  streams.append(f'{name},{url}')
-          playlist = []
-          if streams:
-              playlist += ['电视直播,#genre#'] + streams
-          if demos:
-              playlist += ['画质测试,#genre#'] + demos
-          lives = [{'name':'电视直播', 'type':0, 'url':base+'live.txt'}] if playlist else []
-          save('tv.json', {'sites':sites, 'lives':lives})
-          if sites or lives:
-              lines.insert(0, {'name':'家庭影院','url':base+'tv.json'})
-          if lines:
-              groups.insert(0, {'sourceName':'我的线路','sourceUrl':base+'urls.json'})
-          save('status.json', current)
-          save('house.json', {'storeHouse': groups})
-          save('urls.json', {'urls': lines})
-          save('live.json', {'sites':[], 'lives':lives})
-          Path('live.txt').write_text('\n'.join(playlist)+'\n', encoding='utf-8')
-          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as report:
-              print(f'检查通过 {good}/{len(sources)}，发布仓库数 {len(groups)}。\n', file=report)
-              print('多仓地址：`'+base+'house.json`\n', file=report)
-              if lines:
-                  print('多线地址：`'+base+'urls.json`\n', file=report)
-              print(f'点播接口 {len(sites)}，直播 {len(streams)}，画质测试 {len(demos)}。仅检查入口，不代表电视端能播放。\n', file=report)
-              if sites or lives:
-                  print('单线配置：`'+base+'tv.json`\n', file=report)
-              if playlist:
-                  print('直播列表：`'+base+'live.txt`\n', file=report)
-              if not groups:
-                  print('尚无可发布的线路，请编辑 sources.txt，检查地址和格式。', file=report)
-          if not good:
-              print('::warning::本轮没有通过检查的地址，请检查 sources.txt。')
-          elif good < len(sources) or not groups:
-              print('::warning::部分或全部线路未通过检查，请查看 status.json 和运行摘要。')
+          def publish():
+              source = Path('sources.txt')
+              text = source.read_text(encoding='utf-8-sig') if source.exists() else ''
+              existing = parse(text)
+              if not Path('report.json').exists() and '# V3 新增候选。' not in text:
+                  additions = [name+' '+url for url,name in parse(PRESETS).items() if url not in existing]
+                  text = text.rstrip()+'\n# V3 新增候选。删行可移除，后续更新不再加回。仅保留有权使用的公开地址。\n# 频道参考 iptv-org/iptv、ralph2009/live 和 CGTN，名称及地区可用性以实际播放为准。\n'+'\n'.join(additions)+'\n'
+              sources = parse(text)
+              if not sources:
+                  raise ValueError('清单为空，不覆盖旧订阅')
+              old = load('status.json',{})
+              keys = {x['api']:x['key'] for x in load('tv.json',{}).get('sites',[]) if x.get('api') and x.get('key')}
+              with ThreadPoolExecutor(max_workers=8) as pool:
+                  checks = dict(zip(sources,pool.map(probe,sources)))
+              current = {}
+              for url,res in checks.items():
+                  prev = old.get(url,{})
+                  kind = res.get('kind') or prev.get('kind')
+                  if kind=='hls' and group(sources[url],kind)=='画质测试':
+                      kind='demo'
+                  row = {'kind':kind,'failures':0 if res.get('kind') else min(3,prev.get('failures',0)+1)}
+                  if kind=='vod':
+                      row['key'] = prev.get('key') or keys.get(url)
+                      row['searchMiss'] = 0 if res.get('search') else min(3,prev.get('searchMiss',0)+1)
+                      row['categories'] = res.get('categories') or prev.get('categories',[])
+                      row['detailMiss'] = 0 if res.get('episodes') else min(3,prev.get('detailMiss',0)+1)
+                  current[url] = row
+              used = {r.get('key') for r in current.values()}
+              healthy = {r['kind'] for r in current.values() if not r['failures']}
+              searchable = any(c.get('search') and c.get('episodes') for c in checks.values())
+              has_detail = any(c.get('episodes') for c in checks.values())
+              sites, lines, groups, channels, report = [], [], [], defaultdict(list), []
+              for url,name in sources.items():
+                  row,checked,prev = current[url],checks[url],old.get(url,{})
+                  kind = row['kind']
+                  active = not row['failures'] or (prev.get('active',False) and (row['failures']<3 or kind not in healthy))
+                  if kind=='vod' and ((has_detail and row['detailMiss']>=3) or (not prev.get('active') and not checked.get('episodes'))):
+                      active = False
+                  row['active'] = bool(active and kind)
+                  item = {'name':name,'type':kind,'published':row['active'],'entry':bool(checked.get('kind'))}
+                  if kind=='vod':
+                      if not row['key']:
+                          row['key'] = next('vod'+str(n) for n in range(1,1000) if 'vod'+str(n) not in used)
+                          used.add(row['key'])
+                      # 模拟器实测综合点播可搜索，而远端机房会返回相同的热门列表；保留这一条本地备用。
+                      enabled = row['active'] and (not searchable or row['searchMiss']<3 or urlsplit(url).hostname=='api.wujinapi.me')
+                      item.update({k:checked.get(k) for k in ('category','search','episodes','manifest')})
+                      item['enabled'] = enabled
+                  report.append(item)
+                  if not row['active']:
+                      continue
+                  if kind=='vod':
+                      site = {'key':row['key'],'name':name,'api':url,'type':1,'searchable':int(enabled),'quickSearch':int(enabled),'filterable':0}
+                      if row['categories']:
+                          site['categories']=row['categories']
+                      sites.append(site)
+                  elif kind=='multi':
+                      groups.append({'sourceName':name,'sourceUrl':url})
+                  elif kind=='single':
+                      lines.append({'name':name,'url':url})
+                  else:
+                      title = group(name,kind)
+                      channels[title].append((name,url))
+                      item['group'] = title
+              if not (sites or lines or groups or channels):
+                  raise ValueError('无可发布线路，保留上次订阅')
+              def rank(site):
+                  c = checks[site['api']]
+                  return (site['searchable'],bool(c.get('search') and c.get('episodes')),bool(c.get('manifest')),bool(c.get('category')))
+              sites.sort(key=rank,reverse=True)
+              txt, m3u = [], ['#EXTM3U']
+              for title in ['央视与国际','卫视','影视与文教','财经与生活','地方综合','画质测试']:
+                  if not channels.get(title):continue
+                  txt.append(title+',#genre#')
+                  for name,url in channels[title]:
+                      txt.append(name+','+url)
+                      m3u.extend([f'#EXTINF:-1 group-title="{title}",{name}',url])
+              lives = [{'name':'电视直播','type':0,'url':BASE+'live.txt'}] if txt else []
+              if sites or lives:lines.insert(0,{'name':'家庭影院','url':BASE+'tv.json'})
+              if lines:groups.insert(0,{'sourceName':'我的线路','sourceUrl':BASE+'urls.json'})
+              summary = {'liveVerified':sum(i['entry'] and i['type']=='hls' for i in report),'version':3,'vod':len(sites),'search':sum(i.get('search') is True and i['published'] for i in report),
+                         'live':sum(len(v) for k,v in channels.items() if k!='画质测试'),
+                         'groups':{k:len(v) for k,v in channels.items()},'items':report}
+              source.write_text(text,encoding='utf-8')
+              save('status.json',current)
+              save('report.json',summary)
+              save('house.json',{'storeHouse':groups})
+              save('urls.json',{'urls':lines})
+              save('tv.json',{'sites':sites,'lives':lives})
+              save('live.json',{'sites':[],'lives':lives})
+              Path('live.txt').write_text('\n'.join(txt)+'\n',encoding='utf-8')
+              Path('live.m3u').write_text('\n'.join(m3u)+'\n',encoding='utf-8')
+              with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as f:
+                  print(f"### 家庭影院 V3 · 点播 {len(sites)} / 搜索命中 {summary['search']} / 直播线路 {summary['live']}\n",file=f)
+                  print('搜索按样片核对。✓ 通过，× 此次未通过，— 未测试。电视端仍受网络和地域影响。\n',file=f)
+                  print('|线路|入口|分类|片名|选集链接|播放清单|发布|\n|---|---|---|---|---|---|---|',file=f)
+                  for i in report:
+                      cells = [{True:'✓',False:'×',None:'—'}[i.get(k)] for k in ('entry','category','search','episodes','manifest','published')]
+                      print('|'+i['name']+'|'+'|'.join(cells)+'|',file=f)
+                  for file in ('house.json','tv.json','live.txt','live.m3u','report.json'):
+                      print('\n`'+BASE+file+'`',file=f)
+              if not summary['search'] or not summary['live']:
+                  print('::warning::搜索样片或直播未通过检查，请查看运行摘要。')
+
+          if __name__=='__main__':
+              publish()
       - name: 保存变更到本仓库
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- sources.txt tv.json house.json urls.json live.json live.txt status.json
+          git add -- sources.txt tv.json house.json urls.json live.json live.txt live.m3u status.json report.json
           if ! git diff --cached --quiet; then
             git commit -m '更新影视仓订阅和检查结果'
             git push
