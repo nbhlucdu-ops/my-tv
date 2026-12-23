@@ -60,3 +60,5 @@ CGTN阿语 https://news.cgtn.com/resource/live/arabic/cgtn-a.m3u8
 暴风点播 https://bfzyapi.com/api.php/provide/vod/
 非凡点播 https://cj.ffzyapi.com/api.php/provide/vod/from/ffm3u8/
 索尼点播 https://suoniapi.com/api.php/provide/vod/from/snm3u8/
+饭太硬 https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/fantaiying.json
+肥猫 https://raw.githubusercontent.com/xycvip/tvbox-ysc-config/main/output/feimao.json
