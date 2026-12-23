@@ -1,6 +1,6 @@
 {
   "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/bipbop_16x9_variant.m3u8": {
-    "kind": "hls",
+    "kind": "demo",
     "failures": 0,
     "active": true
   },
@@ -16,12 +16,12 @@
   },
   "https://news.cgtn.com/resource/live/english/cgtn-news.m3u8": {
     "kind": "hls",
-    "failures": 0,
+    "failures": 1,
     "active": true
   },
   "https://news.cgtn.com/resource/live/document/cgtn-doc.m3u8": {
     "kind": "hls",
-    "failures": 0,
+    "failures": 1,
     "active": true
   },
   "https://distribution.bbb3d.renderfarming.net/video/mp4/bbb_sunflower_2160p_30fps_normal.mp4": {
@@ -32,10 +32,334 @@
   "https://api.wujinapi.me/api.php/provide/vod/": {
     "kind": "vod",
     "failures": 0,
+    "key": "vod1",
+    "searchMiss": 0,
+    "categories": [
+      "国产剧",
+      "香港剧",
+      "台湾剧",
+      "韩国剧",
+      "日本剧",
+      "美国剧",
+      "海外剧",
+      "泰剧",
+      "动作片",
+      "喜剧片",
+      "科幻片",
+      "剧情片",
+      "爱情片",
+      "动画片",
+      "纪录片",
+      "战争片",
+      "国产动漫",
+      "日韩动漫",
+      "欧美动漫",
+      "海外动漫",
+      "大陆综艺",
+      "港台综艺",
+      "日韩综艺",
+      "欧美综艺",
+      "短剧",
+      "演唱会",
+      "体育赛事"
+    ],
+    "detailMiss": 0,
     "active": true
   },
   "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8/": {
     "kind": "vod",
+    "failures": 0,
+    "key": "vod2",
+    "searchMiss": 0,
+    "categories": [
+      "大陆剧",
+      "港澳剧",
+      "台湾剧",
+      "韩剧",
+      "日剧",
+      "欧美剧",
+      "泰剧",
+      "动作片",
+      "喜剧片",
+      "科幻片",
+      "剧情片",
+      "爱情片",
+      "动漫电影",
+      "记录片",
+      "战争片",
+      "中国动漫",
+      "日本动漫",
+      "欧美动漫",
+      "大陆综艺",
+      "港台综艺",
+      "日韩综艺",
+      "欧美综艺",
+      "短剧",
+      "体育赛事"
+    ],
+    "detailMiss": 0,
+    "active": true
+  },
+  "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/": {
+    "kind": "vod",
+    "failures": 0,
+    "key": "vod3",
+    "searchMiss": 0,
+    "categories": [
+      "国产剧",
+      "香港剧",
+      "台湾剧",
+      "韩国剧",
+      "日本剧",
+      "欧美剧",
+      "海外剧",
+      "动作片",
+      "喜剧片",
+      "科幻片",
+      "剧情片",
+      "爱情片",
+      "动画片",
+      "记录片",
+      "战争片",
+      "国产动漫",
+      "日韩动漫",
+      "欧美动漫",
+      "海外动漫",
+      "大陆综艺",
+      "港台综艺",
+      "日韩综艺",
+      "欧美综艺",
+      "短剧"
+    ],
+    "detailMiss": 0,
+    "active": true
+  },
+  "https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8/": {
+    "kind": "vod",
+    "failures": 0,
+    "key": "vod4",
+    "searchMiss": 0,
+    "categories": [
+      "国产剧",
+      "港澳剧",
+      "台湾剧",
+      "韩剧",
+      "日剧",
+      "欧美剧",
+      "泰剧",
+      "动作片",
+      "喜剧片",
+      "科幻片",
+      "剧情片",
+      "爱情片",
+      "动漫电影",
+      "纪录片",
+      "战争片",
+      "中国动漫",
+      "日本动漫",
+      "欧美动漫",
+      "大陆综艺",
+      "港台综艺",
+      "日韩综艺",
+      "欧美综艺",
+      "短剧",
+      "体育赛事"
+    ],
+    "detailMiss": 0,
+    "active": true
+  },
+  "https://bp-resource-dfl.bestv.cn/148/3/video.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://event.pull.hebtv.com/live/live101.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://tylive.kan0512.com/norecord/csztv4k_4k.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://srs.iyb983.cn/video/CYS/index.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://news.cgtn.com/resource/live/french/cgtn-f.m3u8": {
+    "kind": null,
+    "failures": 1,
+    "active": false
+  },
+  "https://news.cgtn.com/resource/live/russian/cgtn-r.m3u8": {
+    "kind": null,
+    "failures": 1,
+    "active": false
+  },
+  "https://news.cgtn.com/resource/live/espanol/cgtn-e.m3u8": {
+    "kind": null,
+    "failures": 1,
+    "active": false
+  },
+  "https://news.cgtn.com/resource/live/arabic/cgtn-a.m3u8": {
+    "kind": null,
+    "failures": 1,
+    "active": false
+  },
+  "https://restream.pdtvhd.com/memfs/c1cd2ed0-3b2b-4c25-af98-a7fb0b1eb130.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://hplayer1.juyun.tv/camera/154379194.m3u8": {
+    "kind": null,
+    "failures": 1,
+    "active": false
+  },
+  "https://stream.sun0769.com/dgrtv1/mp4tv1_800/index.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://tencentplaybusiness.gztv.com/live/zonghes.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://p8.vzan.com/slowlive/415983998730568937/live.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://jiangning-tv-playing-t.cm.jstv.com/jiangning-tv/jnxwzh.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://liveplus.lzr.com.cn/xwzh/HD/live.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://liveplus.lzr.com.cn/wlpd/HD/live.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://live.vtibet.cn/live/ZYWS20261016.stream.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://liveplay.ycrmt.cn/sxgd/zhpd.m3u8": {
+    "kind": null,
+    "failures": 1,
+    "active": false
+  },
+  "https://liveplay.ycrmt.cn/sxgd/lysh.m3u8": {
+    "kind": null,
+    "failures": 1,
+    "active": false
+  },
+  "https://ali-m-l.cztv.com/channels/lantian/channel10/1080p.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://l.cztvcloud.com/channels/lantian/SXshangyu3/720p.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://l.cztvcloud.com/channels/lantian/SXshangyu2/720p.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://l.cztvcloud.com/channels/lantian/SXyuyao3/720p.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://l.cztvcloud.com/channels/lantian/SXyuyao1/720p.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://jwcdnqx.hebyun.com.cn/live/xlzh/1500k/tzwj_video.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://l.cztvcloud.com/channels/lantian/SXshengzhou1/720p.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://l.cztvcloud.com/channels/lantian/SXxinchang1/720p.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://live.wjyanghu.com/live/CH1.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://live.wjyanghu.com/live/CH2.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://ali-m-l.cztv.com/channels/lantian/channel004/1080p.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://ali-m-l.cztv.com/channels/lantian/channel007/1080p.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://ali-m-l.cztv.com/channels/lantian/channel006/1080p.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://ali-m-l.cztv.com/channels/lantian/channel002/1080p.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://l.cztvcloud.com/channels/lantian/SXxiaoshan1/720p.m3u8": {
+    "kind": null,
+    "failures": 1,
+    "active": false
+  },
+  "https://l.cztvcloud.com/channels/lantian/SXxiaoshan2/720p.m3u8": {
+    "kind": "hls",
+    "failures": 0,
+    "active": true
+  },
+  "https://srs.iybtv.cn/video/YBTV11/index.m3u8": {
+    "kind": "hls",
     "failures": 0,
     "active": true
   }
