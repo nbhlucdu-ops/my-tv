@@ -1,5 +1,5 @@
 {
-  "liveVerified": 34,
+  "liveVerified": 36,
   "version": 5,
   "vod": 5,
   "search": 4,
@@ -230,14 +230,14 @@
       "name": "宜昌三峡综合",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "地方综合"
     },
     {
       "name": "宜昌文旅生活",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "影视与文教"
     },
     {
