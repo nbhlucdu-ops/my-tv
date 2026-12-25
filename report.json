@@ -1,5 +1,5 @@
 {
-  "liveVerified": 36,
+  "liveVerified": 35,
   "version": 5,
   "vod": 5,
   "search": 4,
@@ -251,7 +251,7 @@
       "name": "上虞3新商都",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "地方综合"
     },
     {
