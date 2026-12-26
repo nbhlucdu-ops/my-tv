@@ -174,7 +174,7 @@
   },
   "https://bp-resource-dfl.bestv.cn/148/3/video.m3u8": {
     "kind": "hls",
-    "failures": 0,
+    "failures": 1,
     "active": true
   },
   "https://event.pull.hebtv.com/live/live101.m3u8": {
@@ -194,7 +194,7 @@
   },
   "https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 0,
     "active": true
   },
   "https://news.cgtn.com/resource/live/french/cgtn-f.m3u8": {
@@ -239,7 +239,7 @@
   },
   "https://p8.vzan.com/slowlive/415983998730568937/live.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 0,
     "active": true
   },
   "https://jiangning-tv-playing-t.cm.jstv.com/jiangning-tv/jnxwzh.m3u8": {
@@ -249,12 +249,12 @@
   },
   "https://liveplus.lzr.com.cn/xwzh/HD/live.m3u8": {
     "kind": "hls",
-    "failures": 0,
+    "failures": 1,
     "active": true
   },
   "https://liveplus.lzr.com.cn/wlpd/HD/live.m3u8": {
     "kind": "hls",
-    "failures": 0,
+    "failures": 1,
     "active": true
   },
   "https://live.vtibet.cn/live/ZYWS20261016.stream.m3u8": {
@@ -274,12 +274,12 @@
   },
   "https://ali-m-l.cztv.com/channels/lantian/channel10/1080p.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 0,
     "active": true
   },
   "https://l.cztvcloud.com/channels/lantian/SXshangyu3/720p.m3u8": {
     "kind": "hls",
-    "failures": 2,
+    "failures": 0,
     "active": true
   },
   "https://l.cztvcloud.com/channels/lantian/SXshangyu2/720p.m3u8": {
@@ -314,7 +314,7 @@
   },
   "https://l.cztvcloud.com/channels/lantian/SXxinchang1/720p.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 0,
     "active": true
   },
   "https://live.wjyanghu.com/live/CH1.m3u8": {
@@ -329,32 +329,32 @@
   },
   "https://ali-m-l.cztv.com/channels/lantian/channel004/1080p.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 0,
     "active": true
   },
   "https://ali-m-l.cztv.com/channels/lantian/channel007/1080p.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 0,
     "active": true
   },
   "https://ali-m-l.cztv.com/channels/lantian/channel006/1080p.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 0,
     "active": true
   },
   "https://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 0,
     "active": true
   },
   "https://ali-m-l.cztv.com/channels/lantian/channel002/1080p.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 0,
     "active": true
   },
   "https://l.cztvcloud.com/channels/lantian/SXxiaoshan1/720p.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 0,
     "active": true
   },
   "https://l.cztvcloud.com/channels/lantian/SXxiaoshan2/720p.m3u8": {
