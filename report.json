@@ -2,7 +2,7 @@
   "liveVerified": 34,
   "version": 5,
   "vod": 5,
-  "search": 5,
+  "search": 4,
   "live": 36,
   "groups": {
     "画质测试": 2,
@@ -31,7 +31,7 @@
       "name": "东方卫视国际",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "卫视"
     },
     {
@@ -59,7 +59,7 @@
       "published": true,
       "entry": true,
       "category": true,
-      "search": true,
+      "search": false,
       "episodes": true,
       "manifest": null,
       "enabled": true,
@@ -202,7 +202,7 @@
       "name": "江苏公共新闻",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "地方综合"
     },
     {
@@ -307,14 +307,14 @@
       "name": "武进新闻",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "地方综合"
     },
     {
       "name": "武进生活",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "财经与生活"
     },
     {
@@ -394,9 +394,9 @@
       "category": true,
       "search": true,
       "episodes": true,
-      "manifest": false,
+      "manifest": true,
       "enabled": true,
-      "adSignal": "mixed",
+      "adSignal": "none",
       "hidden": false
     },
     {
