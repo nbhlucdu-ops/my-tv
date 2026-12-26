@@ -11,7 +11,7 @@
   },
   "https://restream.pdtvhd.com/memfs/0b1b95c9-3543-4af9-9fdb-cf45f1602f17.m3u8": {
     "kind": "hls",
-    "failures": 0,
+    "failures": 1,
     "active": true
   },
   "https://news.cgtn.com/resource/live/english/cgtn-news.m3u8": {
@@ -34,7 +34,7 @@
     "failures": 0,
     "adSignal": "unknown",
     "key": "vod1",
-    "searchMiss": 3,
+    "searchMiss": 0,
     "categories": [
       "国产剧",
       "香港剧",
@@ -174,7 +174,7 @@
   },
   "https://bp-resource-dfl.bestv.cn/148/3/video.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 0,
     "active": true
   },
   "https://event.pull.hebtv.com/live/live101.m3u8": {
@@ -244,17 +244,17 @@
   },
   "https://jiangning-tv-playing-t.cm.jstv.com/jiangning-tv/jnxwzh.m3u8": {
     "kind": "hls",
-    "failures": 0,
+    "failures": 1,
     "active": true
   },
   "https://liveplus.lzr.com.cn/xwzh/HD/live.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 0,
     "active": true
   },
   "https://liveplus.lzr.com.cn/wlpd/HD/live.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 0,
     "active": true
   },
   "https://live.vtibet.cn/live/ZYWS20261016.stream.m3u8": {

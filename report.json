@@ -1,8 +1,8 @@
 {
-  "liveVerified": 33,
+  "liveVerified": 34,
   "version": 5,
   "vod": 5,
-  "search": 4,
+  "search": 5,
   "live": 36,
   "groups": {
     "画质测试": 2,
@@ -31,7 +31,7 @@
       "name": "东方卫视国际",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "卫视"
     },
     {
@@ -59,7 +59,7 @@
       "published": true,
       "entry": true,
       "category": true,
-      "search": false,
+      "search": true,
       "episodes": true,
       "manifest": null,
       "enabled": true,
@@ -109,7 +109,7 @@
       "name": "东方卫视",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "卫视"
     },
     {
@@ -202,21 +202,21 @@
       "name": "江苏公共新闻",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "地方综合"
     },
     {
       "name": "兰州新闻综合",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "地方综合"
     },
     {
       "name": "兰州文旅",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "影视与文教"
     },
     {
@@ -394,7 +394,7 @@
       "category": true,
       "search": true,
       "episodes": true,
-      "manifest": true,
+      "manifest": false,
       "enabled": true,
       "adSignal": "mixed",
       "hidden": false
