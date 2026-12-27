@@ -1,8 +1,8 @@
 {
-  "liveVerified": 34,
+  "liveVerified": 35,
   "version": 5,
   "vod": 5,
-  "search": 4,
+  "search": 3,
   "live": 36,
   "groups": {
     "画质测试": 2,
@@ -24,7 +24,7 @@
       "name": "央视一套",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "央视与国际"
     },
     {
@@ -307,14 +307,14 @@
       "name": "武进新闻",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "地方综合"
     },
     {
       "name": "武进生活",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "财经与生活"
     },
     {
@@ -390,11 +390,11 @@
       "name": "360点播",
       "type": "vod",
       "published": true,
-      "entry": true,
-      "category": true,
-      "search": true,
-      "episodes": true,
-      "manifest": true,
+      "entry": false,
+      "category": null,
+      "search": null,
+      "episodes": null,
+      "manifest": null,
       "enabled": true,
       "adSignal": "none",
       "hidden": false
