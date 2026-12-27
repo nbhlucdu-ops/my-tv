@@ -1,12 +1,11 @@
 {
-  "liveVerified": 28,
+  "liveVerified": 33,
   "version": 5,
   "vod": 5,
   "search": 4,
-  "live": 36,
+  "live": 35,
   "groups": {
     "画质测试": 2,
-    "央视与国际": 1,
     "卫视": 7,
     "影视与文教": 7,
     "地方综合": 16,
@@ -23,9 +22,8 @@
     {
       "name": "央视一套",
       "type": "hls",
-      "published": true,
-      "entry": false,
-      "group": "央视与国际"
+      "published": false,
+      "entry": false
     },
     {
       "name": "东方卫视国际",
@@ -251,7 +249,7 @@
       "name": "上虞3新商都",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "地方综合"
     },
     {
@@ -272,7 +270,7 @@
       "name": "余姚新闻综合",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "地方综合"
     },
     {
@@ -293,14 +291,14 @@
       "name": "新昌休闲影视",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "影视与文教"
     },
     {
       "name": "新昌新聞綜合",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "地方综合"
     },
     {
@@ -356,7 +354,7 @@
       "name": "萧山新闻综合",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "地方综合"
     },
     {
@@ -396,7 +394,7 @@
       "episodes": true,
       "manifest": true,
       "enabled": true,
-      "adSignal": "none",
+      "adSignal": "mixed",
       "hidden": false
     },
     {
