@@ -34,7 +34,7 @@
     "failures": 0,
     "adSignal": "unknown",
     "key": "vod1",
-    "searchMiss": 3,
+    "searchMiss": 0,
     "categories": [
       "国产剧",
       "香港剧",
@@ -70,7 +70,7 @@
   "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8/": {
     "kind": "vod",
     "failures": 0,
-    "adSignal": "unknown",
+    "adSignal": "none",
     "key": "vod2",
     "searchMiss": 0,
     "categories": [
@@ -264,12 +264,12 @@
   },
   "https://liveplay.ycrmt.cn/sxgd/zhpd.m3u8": {
     "kind": "hls",
-    "failures": 0,
+    "failures": 1,
     "active": true
   },
   "https://liveplay.ycrmt.cn/sxgd/lysh.m3u8": {
     "kind": "hls",
-    "failures": 0,
+    "failures": 1,
     "active": true
   },
   "https://ali-m-l.cztv.com/channels/lantian/channel10/1080p.m3u8": {
@@ -284,7 +284,7 @@
   },
   "https://l.cztvcloud.com/channels/lantian/SXshangyu2/720p.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 0,
     "active": true
   },
   "https://l.cztvcloud.com/channels/lantian/SXyuyao3/720p.m3u8": {
@@ -294,7 +294,7 @@
   },
   "https://l.cztvcloud.com/channels/lantian/SXyuyao1/720p.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 0,
     "active": true
   },
   "https://jwcdnqx.hebyun.com.cn/live/xlzh/1500k/tzwj_video.m3u8": {
@@ -309,12 +309,12 @@
   },
   "https://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 0,
     "active": true
   },
   "https://l.cztvcloud.com/channels/lantian/SXxinchang1/720p.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 0,
     "active": true
   },
   "https://live.wjyanghu.com/live/CH1.m3u8": {
@@ -359,7 +359,7 @@
   },
   "https://l.cztvcloud.com/channels/lantian/SXxiaoshan2/720p.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 0,
     "active": true
   },
   "https://srs.iybtv.cn/video/YBTV11/index.m3u8": {
@@ -370,7 +370,7 @@
   "https://hhzyapi.com/api.php/provide/vod/from/hhm3u8/": {
     "kind": "vod",
     "failures": 0,
-    "adSignal": "unknown",
+    "adSignal": "none",
     "key": "vod5",
     "searchMiss": 0,
     "categories": [
@@ -399,7 +399,7 @@
       "体育赛事"
     ],
     "detailMiss": 0,
-    "active": false
+    "active": true
   },
   "https://360zy.com/api.php/provide/vod/": {
     "kind": "vod",
