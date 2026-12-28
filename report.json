@@ -1,11 +1,12 @@
 {
-  "liveVerified": 33,
+  "liveVerified": 31,
   "version": 5,
   "vod": 5,
   "search": 4,
-  "live": 35,
+  "live": 36,
   "groups": {
     "画质测试": 2,
+    "央视与国际": 1,
     "卫视": 7,
     "影视与文教": 7,
     "地方综合": 16,
@@ -22,8 +23,9 @@
     {
       "name": "央视一套",
       "type": "hls",
-      "published": false,
-      "entry": false
+      "published": true,
+      "entry": true,
+      "group": "央视与国际"
     },
     {
       "name": "东方卫视国际",
@@ -228,14 +230,14 @@
       "name": "宜昌三峡综合",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "地方综合"
     },
     {
       "name": "宜昌文旅生活",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "影视与文教"
     },
     {
@@ -256,7 +258,7 @@
       "name": "上虞經濟文化",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "影视与文教"
     },
     {
@@ -270,7 +272,7 @@
       "name": "余姚新闻综合",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "地方综合"
     },
     {
@@ -291,14 +293,14 @@
       "name": "新昌休闲影视",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "影视与文教"
     },
     {
       "name": "新昌新聞綜合",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "地方综合"
     },
     {
@@ -361,7 +363,7 @@
       "name": "蕭山生活頻道",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "财经与生活"
     },
     {
@@ -389,12 +391,12 @@
       "type": "vod",
       "published": true,
       "entry": true,
-      "category": true,
+      "category": false,
       "search": true,
       "episodes": true,
       "manifest": true,
       "enabled": true,
-      "adSignal": "mixed",
+      "adSignal": "none",
       "hidden": false
     },
     {
