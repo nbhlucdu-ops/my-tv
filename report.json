@@ -1,5 +1,5 @@
 {
-  "liveVerified": 30,
+  "liveVerified": 29,
   "version": 5,
   "vod": 6,
   "search": 5,
@@ -286,7 +286,7 @@
       "name": "嵊州综合",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "地方综合"
     },
     {
@@ -300,7 +300,7 @@
       "name": "新昌新聞綜合",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "地方综合"
     },
     {
@@ -356,7 +356,7 @@
       "name": "萧山新闻综合",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "地方综合"
     },
     {
