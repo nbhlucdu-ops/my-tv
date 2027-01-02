@@ -1,5 +1,5 @@
 {
-  "liveVerified": 28,
+  "liveVerified": 30,
   "version": 5,
   "vod": 6,
   "search": 5,
@@ -109,7 +109,7 @@
       "name": "东方卫视",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "卫视"
     },
     {
@@ -230,14 +230,14 @@
       "name": "宜昌三峡综合",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "地方综合"
     },
     {
       "name": "宜昌文旅生活",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "影视与文教"
     },
     {
@@ -251,21 +251,21 @@
       "name": "上虞3新商都",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "地方综合"
     },
     {
       "name": "上虞經濟文化",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "影视与文教"
     },
     {
       "name": "余姚姚江文化",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "影视与文教"
     },
     {
@@ -286,21 +286,21 @@
       "name": "嵊州综合",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "地方综合"
     },
     {
       "name": "新昌休闲影视",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "影视与文教"
     },
     {
       "name": "新昌新聞綜合",
       "type": "hls",
       "published": true,
-      "entry": false,
+      "entry": true,
       "group": "地方综合"
     },
     {
@@ -356,7 +356,7 @@
       "name": "萧山新闻综合",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "地方综合"
     },
     {
