@@ -1,5 +1,5 @@
 {
-  "liveVerified": 34,
+  "liveVerified": 28,
   "version": 5,
   "vod": 6,
   "search": 5,
@@ -109,7 +109,7 @@
       "name": "东方卫视",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "卫视"
     },
     {
@@ -251,7 +251,7 @@
       "name": "上虞3新商都",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "地方综合"
     },
     {
@@ -272,7 +272,7 @@
       "name": "余姚新闻综合",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "地方综合"
     },
     {
@@ -286,7 +286,7 @@
       "name": "嵊州综合",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "地方综合"
     },
     {
@@ -300,7 +300,7 @@
       "name": "新昌新聞綜合",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "地方综合"
     },
     {
@@ -363,7 +363,7 @@
       "name": "蕭山生活頻道",
       "type": "hls",
       "published": true,
-      "entry": true,
+      "entry": false,
       "group": "财经与生活"
     },
     {

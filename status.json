@@ -174,7 +174,7 @@
   },
   "https://bp-resource-dfl.bestv.cn/148/3/video.m3u8": {
     "kind": "hls",
-    "failures": 0,
+    "failures": 1,
     "active": true
   },
   "https://event.pull.hebtv.com/live/live101.m3u8": {
@@ -264,12 +264,12 @@
   },
   "https://liveplay.ycrmt.cn/sxgd/zhpd.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 2,
     "active": true
   },
   "https://liveplay.ycrmt.cn/sxgd/lysh.m3u8": {
     "kind": "hls",
-    "failures": 1,
+    "failures": 2,
     "active": true
   },
   "https://ali-m-l.cztv.com/channels/lantian/channel10/1080p.m3u8": {
@@ -279,7 +279,7 @@
   },
   "https://l.cztvcloud.com/channels/lantian/SXshangyu3/720p.m3u8": {
     "kind": "hls",
-    "failures": 0,
+    "failures": 1,
     "active": true
   },
   "https://l.cztvcloud.com/channels/lantian/SXshangyu2/720p.m3u8": {
@@ -294,7 +294,7 @@
   },
   "https://l.cztvcloud.com/channels/lantian/SXyuyao1/720p.m3u8": {
     "kind": "hls",
-    "failures": 0,
+    "failures": 1,
     "active": true
   },
   "https://jwcdnqx.hebyun.com.cn/live/xlzh/1500k/tzwj_video.m3u8": {
@@ -304,7 +304,7 @@
   },
   "https://l.cztvcloud.com/channels/lantian/SXshengzhou1/720p.m3u8": {
     "kind": "hls",
-    "failures": 0,
+    "failures": 1,
     "active": true
   },
   "https://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8": {
@@ -314,7 +314,7 @@
   },
   "https://l.cztvcloud.com/channels/lantian/SXxinchang1/720p.m3u8": {
     "kind": "hls",
-    "failures": 0,
+    "failures": 1,
     "active": true
   },
   "https://live.wjyanghu.com/live/CH1.m3u8": {
@@ -359,7 +359,7 @@
   },
   "https://l.cztvcloud.com/channels/lantian/SXxiaoshan2/720p.m3u8": {
     "kind": "hls",
-    "failures": 0,
+    "failures": 1,
     "active": true
   },
   "https://srs.iybtv.cn/video/YBTV11/index.m3u8": {
